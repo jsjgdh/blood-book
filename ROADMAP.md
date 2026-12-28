@@ -6,32 +6,40 @@ The current edition targets Blood 0.0.25. A successful reader build establishes 
 
 | Item | Count |
 | --- | --- |
-| Lessons | 104 across 15 parts (48 core, 56 optional) |
-| Words | About 166,000 |
-| Standalone examples | 92, all passing `blood check` on 0.0.25 |
-| Code blocks | 448 |
-| Quiz questions | 312 |
-| Repair exercises | 104 |
+| Lessons | 112 across 15 parts (56 core, 56 optional) |
+| Standalone examples | 100, all passing `blood check` on 0.0.25 |
+| Broken listings | 124, all refused by 0.0.25 with the named code |
+| Commands in terminal listings | 110, all present in 0.0.25 |
+| Code blocks | 486 |
+| Quiz questions | 336 |
+| Repair exercises | 112 |
 | Glossary entries | 103 |
 
 The 92 standalone examples now pass the pinned compiler, including tests for the examples that use the file system, `sql`, `http`, `abi` and `ui`. The suite runs host-effect examples natively, because the VM refuses host effects.
 
+Verification now covers three more shapes:
+
+- `npm run test:commands` asks the compiler about every verb, subcommand and flag in a terminal listing.
+- `npm run test:broken` compiles every listing marked `status="compile-error"` and fails if the compiler accepts it. It found four lessons that claimed a refusal the compiler does not make; all four are fixed.
+- The validator refuses an inline listing with `func main` that is not a snippet, so a full program cannot escape the compiler suite.
+
 What is still not verified:
 
-- Inline fragments, challenge starters and deliberately broken listings are outside the compiler suite.
+- Inline fragments and challenge starters are outside the compiler suite. Challenge starters are fragments by design.
 - Only the examples are checked, not the chapter instructions that tell a reader what to type.
 - No reader has been observed following the core path alone.
 
-The content is uneven. Part 9 has two lessons, part 14 has three, part 12 has four and part 7 has five. There are no appendices.
+The content is uneven. Part 14 has three lessons and part 15 has seven. There are no appendices. Parts 7, 9 and 12 were filled out in this edition.
 
 ## Plan to reach Rust Book parity
 
 ### 1. Finish verification coverage
 
-- Compile the inline `blood` fences that are complete programs, not fragments.
-- Compile each challenge starter after applying its reference solution, and refuse starters that fail for an unrelated reason.
-- Add a check that every command shown in a `terminal` fence exists in the pinned compiler.
-- Run the suite on Linux and macOS in the release workflow. Record the platform, exact version and skipped files.
+- ~~Add a check that every command shown in a `terminal` fence exists in the pinned compiler.~~ Done (`npm run test:commands`).
+- ~~Compile the deliberately broken listings and refuse one the compiler accepts.~~ Done (`npm run test:broken`).
+- ~~Keep a full program out of an inline fence.~~ Done in the validator.
+- The compiler suite already checks every challenge solution and refuses every starter (`scripts/validate-book.mjs`).
+- Run the suite on Linux and macOS in the release workflow. Record the platform, exact version and skipped files. **Open.**
 
 ### 2. Close the teaching gaps
 
@@ -39,9 +47,9 @@ Add lessons so that every part teaches a complete skill:
 
 | Part | Needs |
 | --- | --- |
-| 07 Failure | A full propagation project: a config loader that reports which key failed and where |
-| 09 Generics and traits | Trait methods and default methods, bounds on structs and enums, operator traits, generic data structures |
-| 12 Concurrency | Channels and message passing, cancellation deadlines, scope failure, parallel map with a bounded pool |
+| ~~07 Failure~~ | ~~A full propagation project~~ Done: 7.6 config loader that names the failing key |
+| ~~09 Generics and traits~~ | ~~Trait methods with default bodies, bounds on impl blocks, a generic data structure~~ Done: 9.3 to 9.5. No operator traits: 0.0.25 has no `std.Add` |
+| ~~12 Concurrency~~ | ~~Channels, deadlines, scope failure, parallel map~~ Done: 12.5 to 12.8 |
 | 14 Data and Web | A complete request path: route, decode, validate, query, respond; migrations and transactions |
 | 15 Applications | WebAssembly target in the browser reader, not only a native window |
 
