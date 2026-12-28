@@ -1,0 +1,66 @@
+namespace lesson_migrate_transfer
+
+pub enum BankError { InsufficientFunds { id: i64 } }
+
+pub fn setup_schema() -> u64 needs { sql.Db } fails { sql.Error } {
+    let migrations: Vec<sql.Migration> = [
+        sql.Migration {
+            version: 1,
+            name: "create_accounts",
+            up: "CREATE TABLE accounts(id INTEGER PRIMARY KEY, owner TEXT NOT NULL, balance INTEGER NOT NULL)",
+        },
+        sql.Migration {
+            version: 2,
+            name: "index_accounts_owner",
+            up: "CREATE INDEX idx_accounts_owner ON accounts(owner)",
+        },
+    ]
+    sql.migrate(migrations)?
+}
+
+pub fn transfer(from_id: i64, to_id: i64, amount: i64) -> i64
+    needs { sql.Db }
+    fails { sql.Error, BankError }
+{
+    let from_balance = balance_of(from_id)?
+    if from_balance < amount { fail BankError.InsufficientFunds { id: from_id } }
+    sql.tx_write(|mut tx: sql.Tx| -> i64 {
+        let _ = tx.exec(sql"UPDATE accounts SET balance = balance - $amount WHERE id = $from_id")?
+        let _ = tx.exec(sql"UPDATE accounts SET balance = balance + $amount WHERE id = $to_id")?
+        tx.scalar<i64>(sql"SELECT balance FROM accounts WHERE id = $from_id")?
+    })?
+}
+
+pub fn balance_of(id: i64) -> i64 needs { sql.Db } fails { sql.Error } {
+    sql.scalar<i64>("SELECT balance FROM accounts WHERE id = ?", [sql.int(id)])?
+}
+
+test "migrate, then move a balance" {
+    provide { std.sys.Clock.Live, sql.sqlite.Memory } {
+        assert setup_schema()? == 2
+        assert setup_schema()? == 0
+        let _ = sql.exec("INSERT INTO accounts(id, owner, balance) VALUES(?, ?, ?), (?, ?, ?)",
+            [sql.int(1), sql.text("Ada"), sql.int(100), sql.int(2), sql.text("Sam"), sql.int(0)])?
+        let left = transfer(1, 2, 30)?
+        assert left == 70
+        assert balance_of(2)? == 30
+    }
+}
+
+test "a refused transfer changes nothing" {
+    provide { std.sys.Clock.Live, sql.sqlite.Memory } {
+        let _ = setup_schema()?
+        let _ = sql.exec("INSERT INTO accounts(id, owner, balance) VALUES(?, ?, ?), (?, ?, ?)",
+            [sql.int(1), sql.text("Ada"), sql.int(10), sql.int(2), sql.text("Sam"), sql.int(0)])?
+        let refused = try {
+            transfer(1, 2, 99)?
+            0i64
+        } catch {
+            BankError.InsufficientFunds { .. } => 1i64
+            _ => 2i64
+        }
+        assert refused == 1
+        assert balance_of(1)? == 10
+        assert balance_of(2)? == 0
+    }
+}

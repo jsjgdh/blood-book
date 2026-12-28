@@ -30,6 +30,14 @@ const setup = {
   prefs_app: {
     deps: ['Dep { name: "ui", source: .Blood, allow_ffi: true, allow_callbacks: ["blood_ui_live_relayout_cb"] }'],
   },
+  lesson_migrate_transfer: {
+    native: true,
+    deps: [
+      'Dep { name: "sql", source: .Blood, caps: [.Clock] }',
+      'Dep { name: "sql.sqlite", source: .Blood, caps: [.Clock, .Fs, .Stdio] }',
+    ],
+    grants: ['Grant { via: ["sql.sqlite", "bsqlite"], caps: [.Clock, .Fs, .Stdio] }'],
+  },
   sql_orders: {
     native: true,
     deps: [

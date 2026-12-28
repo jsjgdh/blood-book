@@ -825,6 +825,13 @@
           "file": "lesson-request-path.md",
           "label": "Project: one request path end to end",
           "prerequisite": "http-apis"
+        },
+        {
+          "id": "migrate-transfer",
+          "section": "14.5",
+          "file": "lesson-migrate-transfer.md",
+          "label": "Project: migrate the schema, then move a balance",
+          "prerequisite": "request-path"
         }
       ]
     },
@@ -837,7 +844,7 @@
           "section": "15.1",
           "file": "06-02-native-ui.md",
           "label": "Native UI & Terminal UI (`pkg/ui` & `pkg/tui`)",
-          "prerequisite": "request-path"
+          "prerequisite": "migrate-transfer"
         },
         {
           "id": "terminal-ui",
