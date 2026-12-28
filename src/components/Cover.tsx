@@ -502,7 +502,10 @@ export function Cover() {
 
       <footer>
         Blood is early pre-alpha. Examples follow the {bookMeta.specVersion} snapshot.{' '}
-        <a href="#roadmap">About this edition</a>
+        <a href="#roadmap">About this edition</a> ·{' '}
+        <a href={bookMeta.bookRepository} target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
       </footer>
     </main>
   );

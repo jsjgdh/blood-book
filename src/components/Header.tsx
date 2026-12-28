@@ -1,4 +1,5 @@
-import { BloodDropIcon, MenuIcon, SearchIcon } from './Icons';
+import { bookMeta } from '../lib/bookData';
+import { BloodDropIcon, GitHubIcon, MenuIcon, SearchIcon } from './Icons';
 import type { ViewMode } from '../types/book';
 
 export function Header({ dark, open, toggleTheme, search, menu }: {
@@ -6,19 +7,29 @@ export function Header({ dark, open, toggleTheme, search, menu }: {
 }) {
   return (
     <header className="mast">
-      <button className="menu" aria-expanded={open} aria-label="Toggle contents" onClick={menu}>
+      <button type="button" className="menu" aria-expanded={open} aria-label="Toggle contents" onClick={menu}>
         <MenuIcon size={23} />
       </button>
       <a className="wordmark" href="#home">
         <BloodDropIcon size={30} />
         The Blood Book
       </a>
-      <button className="find" aria-label="Search book" onClick={search}>
+      <button type="button" className="find" aria-label="Search book" onClick={search}>
         <SearchIcon size={17} />
         <span>Search the book</span>
         <kbd>Ctrl K</kbd>
       </button>
-      <button className="theme" aria-label={dark ? 'Light theme' : 'Dark theme'} onClick={toggleTheme}>
+      <a
+        className="gh-link"
+        href={bookMeta.bookRepository}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="The Blood Book on GitHub"
+        title="The Blood Book on GitHub"
+      >
+        <GitHubIcon size={19} />
+      </a>
+      <button type="button" className="theme" aria-label={dark ? 'Light theme' : 'Dark theme'} onClick={toggleTheme}>
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
           {dark ? (
             <>

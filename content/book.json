@@ -2,6 +2,7 @@
   "title": "The Blood Book",
   "specVersion": "0.0.25",
   "repository": "https://github.com/anomalyco/blood",
+  "bookRepository": "https://github.com/jsjgdh/blood-book",
   "parts": [
     {
       "number": "01",

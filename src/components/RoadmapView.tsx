@@ -4,7 +4,7 @@ export function RoadmapView(){
     <div className="bb-chapter-eyebrow">Reader’s guide · v{bookMeta.specVersion}</div>
     <h1 className="bb-chapter-title">About this edition</h1>
     <div className="bb-prose">
-      <p>This independent guide follows the <a href={bookMeta.repository}>Blood language project</a>. Blood is in pre-alpha. Check your version when the compiler disagrees with an example.</p>
+      <p>This independent open-source guide (<a href={bookMeta.bookRepository} target="_blank" rel="noopener noreferrer">GitHub</a>) follows the <a href={bookMeta.repository} target="_blank" rel="noopener noreferrer">Blood language project</a>. Blood is in pre-alpha. Check your version when the compiler disagrees with an example.</p>
       <h2 className="bb-h2">Two ways to read</h2>
       <p>Use All lessons to follow the full sequence across {partGroups.length} chapters ({chapters.length} lessons). Switch the contents panel to Core path for {chapters.length-exercises.length} core lessons. Each core lesson links to related practice where available.</p>
       <p>Use ← and → to turn pages, / to search, and Ctrl + Enter to check an edit. Focus Read hides the section list. Your notes, preferences and drafts stay in this browser, and you can export notes from each lesson.</p>

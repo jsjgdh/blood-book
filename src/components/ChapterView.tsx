@@ -1,4 +1,4 @@
-import { exercises } from '../lib/bookData';
+import { bookMeta, exercises } from '../lib/bookData';
 import { Notes } from './Notes';
 import React from 'react';
 import { Chapter, ContentBlock, ReadingMode } from '../types/book';
@@ -242,7 +242,24 @@ export const ChapterView: React.FC<Props> = ({
           color: 'var(--ink-muted)',
         }}
       >
-        <span>Source: {chapter.sourceFile}</span>
+        <span>
+          Source:{' '}
+          <a
+            href={`${bookMeta.bookRepository}/blob/master/${chapter.sourceFile}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {chapter.sourceFile}
+          </a>
+          {' · '}
+          <a
+            href={`${bookMeta.bookRepository}/issues/new?title=${encodeURIComponent(`Lesson ${chapter.sectionNumber}: ${stripInlineMarkdown(chapter.title)}`)}&body=${encodeURIComponent(`**Lesson:** ${chapter.sectionNumber} — ${stripInlineMarkdown(chapter.title)}\n**Source:** \`${chapter.sourceFile}\`\n\n**Problem:**\n`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Found a problem? Report on GitHub
+          </a>
+        </span>
         <span>← → lessons · Ctrl K search · Ctrl Enter check</span>
       </div>
 
