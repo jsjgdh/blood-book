@@ -18,6 +18,15 @@ const setup = {
       'Grant { via: ["http", "tls.io"], caps: [.Fs, .Net] }',
     ],
   },
+  lesson_request_path: {
+    native: true,
+    deps: ['Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }'],
+    grants: [
+      'Grant { via: ["http", "schedule"], caps: [.Clock] }',
+      'Grant { via: ["http", "tls"], caps: [.Fs] }',
+      'Grant { via: ["http", "tls.io"], caps: [.Fs, .Net] }',
+    ],
+  },
   prefs_app: {
     deps: ['Dep { name: "ui", source: .Blood, allow_ffi: true, allow_callbacks: ["blood_ui_live_relayout_cb"] }'],
   },

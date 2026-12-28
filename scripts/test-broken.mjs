@@ -28,6 +28,10 @@ async function checkCode(code, manifest = '') {
     const lines = manifest ? manifest.split(';').map((line) => '    ' + line.trim()) : [];
     await fs.writeFile(path.join(dir, 'package.blood'), 'Package {\n    name: "book_listing"\n' + lines.join('\n') + (lines.length ? '\n' : '') + '}\n');
     await fs.writeFile(path.join(dir, 'listing.blood'), code + '\n');
+    if (manifestInside(manifest)) {
+      // A listing that names a package needs its lock file before the compiler reads it.
+      await execute(compiler, ['pkg', 'lock'], { cwd: dir, timeout: 120000, maxBuffer: 4 * 1024 * 1024, windowsHide: true });
+    }
     try {
       const result = await execute(compiler, ['check', 'listing.blood'], { cwd: dir, timeout: 120000, maxBuffer: 4 * 1024 * 1024, windowsHide: true });
       return { ok: true, output: result.stdout + result.stderr };
@@ -37,6 +41,22 @@ async function checkCode(code, manifest = '') {
   } finally {
     await fs.rm(dir, { recursive: true, force: true });
   }
+}
+
+// The manifest lines each package needs. Keep in step with scripts/test-blood.mjs.
+const PACKAGE_LINES = {
+  http: ['deps: [Dep { name: "http", source: .Blood, caps: [.Clock, .Fs, .Net, .Process, .Random, .Scheduler] }]',
+    'grants: [Grant { via: ["http", "schedule"], caps: [.Clock] }, Grant { via: ["http", "tls"], caps: [.Fs] }, Grant { via: ["http", "tls.io"], caps: [.Fs, .Net] }]'],
+  sql: ['deps: [Dep { name: "sql", source: .Blood, caps: [.Clock] }, Dep { name: "sql.sqlite", source: .Blood, caps: [.Clock, .Fs, .Stdio] }]',
+    'grants: [Grant { via: ["sql.sqlite", "bsqlite"], caps: [.Clock, .Fs, .Stdio] }]'],
+};
+
+function packageLines(names) {
+  return names.filter((name) => name && PACKAGE_LINES[name]).flatMap((name) => PACKAGE_LINES[name]).join(';');
+}
+
+function manifestInside(manifest) {
+  return manifest.includes('deps:');
 }
 
 function diagnosticCode(output) {
@@ -52,7 +72,12 @@ for (const file of files) {
   for (let n = 0; n < lines.length; n++) {
     if (!/^```blood[^\n]*status="compile-error"/.test(lines[n])) continue;
     if (/snippet="/.test(lines[n])) throw Error(`${file}:${n + 1} marks a snippet as a broken listing`);
-    const manifest = /manifest="([^"]*)"/.exec(lines[n])?.[1] ?? '';
+    // A listing states manifest lines with manifest="caps: [.Fs]", and names
+    // packages with deps="http sql". Both are optional.
+    const manifest = [
+      /manifest="([^"]*)"/.exec(lines[n])?.[1] ?? '',
+      packageLines((/deps="([^"]*)"/.exec(lines[n])?.[1] ?? '').split(/\s+/)),
+    ].filter(Boolean).join(';');
     const body = [];
     let i = n + 1;
     while (i < lines.length && !lines[i].startsWith('```')) body.push(lines[i++]);

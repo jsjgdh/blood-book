@@ -818,6 +818,13 @@
           "file": "http-apis.md",
           "label": "HTTP APIs & Loopback Testing (`pkg/http`)",
           "prerequisite": "sql-databases"
+        },
+        {
+          "id": "request-path",
+          "section": "14.4",
+          "file": "lesson-request-path.md",
+          "label": "Project: one request path end to end",
+          "prerequisite": "http-apis"
         }
       ]
     },
@@ -830,7 +837,7 @@
           "section": "15.1",
           "file": "06-02-native-ui.md",
           "label": "Native UI & Terminal UI (`pkg/ui` & `pkg/tui`)",
-          "prerequisite": "http-apis"
+          "prerequisite": "request-path"
         },
         {
           "id": "terminal-ui",
