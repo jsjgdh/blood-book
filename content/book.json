@@ -529,6 +529,27 @@
           "file": "04-01-generics-traits.md",
           "label": "Generics, Traits & Methods",
           "prerequisite": "generic-functions"
+        },
+        {
+          "id": "trait-defaults",
+          "section": "9.3",
+          "file": "lesson-trait-defaults.md",
+          "label": "Trait methods and default bodies",
+          "prerequisite": "generics-traits"
+        },
+        {
+          "id": "generic-bounds",
+          "section": "9.4",
+          "file": "lesson-generic-bounds.md",
+          "label": "Bounds on types and impl blocks",
+          "prerequisite": "trait-defaults"
+        },
+        {
+          "id": "generic-stack",
+          "section": "9.5",
+          "file": "lesson-generic-stack.md",
+          "label": "Project: a generic stack",
+          "prerequisite": "generic-bounds"
         }
       ]
     },
@@ -541,7 +562,7 @@
           "section": "10.1",
           "file": "lesson-namespaces.md",
           "label": "Splitting names into namespaces",
-          "prerequisite": "generics-traits"
+          "prerequisite": "generic-stack"
         },
         {
           "id": "packages-namespaces",

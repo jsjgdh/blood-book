@@ -1,0 +1,46 @@
+namespace lesson_generic_bounds
+
+pub trait Summary {
+    fn summarize(x: Self) -> str
+}
+
+pub struct Stop {
+    pub text: str,
+}
+
+impl Summary for Stop {
+    fn summarize(x: Self) -> str {
+        x.text.clone()
+    }
+}
+
+/// A wrapper that holds two values of the same type.
+pub struct Pair<T> {
+    pub first: T,
+    pub second: T,
+}
+
+/// The bound is on the `impl` block, not on the struct: `Pair<T>` stores any
+/// `T`, but it only summarizes when its contents summarize.
+impl<T: Summary> Summary for Pair<T> {
+    fn summarize(x: Self) -> str {
+        "${x.first.summarize()} then ${x.second.summarize()}"
+    }
+}
+
+/// A generic function over the same bound.
+pub fn brief<T: Summary>(item: T) -> str {
+    item.summarize()
+}
+
+test "bound on the impl block" {
+    let p = Pair {
+        first: Stop { text: "shelter" },
+        second: Stop { text: "river" },
+    }
+    assert p.summarize() == "shelter then river"
+}
+
+test "bound on the function" {
+    assert brief(Stop { text: "ridge" }) == "ridge"
+}

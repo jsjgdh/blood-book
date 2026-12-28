@@ -1,0 +1,51 @@
+namespace lesson_trait_defaults
+
+pub trait Greet {
+    fn name(x: Self) -> str
+
+    /// A default body: every type that implements `Greet` gets this for free.
+    fn greet(x: Self) -> str {
+        "Hello, ${x.name()}"
+    }
+
+    fn shout(x: Self) -> str {
+        "${x.greet()}!"
+    }
+}
+
+pub struct Hiker {
+    pub label: str,
+}
+
+impl Greet for Hiker {
+    fn name(x: Self) -> str {
+        x.label.clone()
+    }
+}
+
+pub struct Guide {
+    pub label: str,
+}
+
+impl Greet for Guide {
+    fn name(x: Self) -> str {
+        x.label.clone()
+    }
+
+    /// Override the default body with a rule for guides only.
+    fn greet(x: Self) -> str {
+        "Welcome back, ${x.name()}"
+    }
+}
+
+test "default body" {
+    let h = Hiker { label: "Sam" }
+    assert h.greet() == "Hello, Sam"
+    assert h.shout() == "Hello, Sam!"
+}
+
+test "override" {
+    let g = Guide { label: "Ada" }
+    assert g.greet() == "Welcome back, Ada"
+    assert g.shout() == "Welcome back, Ada!"
+}

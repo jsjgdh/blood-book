@@ -1,0 +1,47 @@
+namespace lesson_generic_stack
+
+/// A stack of any type. The struct itself needs no bound: it only stores `T`.
+pub struct Stack<T> {
+    items: Vec<T>,
+}
+
+pub fn Stack.new<T>() -> Stack<T> {
+    Stack { items: Vec.new() }
+}
+
+pub fn Stack.push<T>(mut s: Stack<T>, move item: T) {
+    s.items.push(move item)
+}
+
+/// `Vec.pop` fails with `std.NotFound` when the vector is empty, so the stack
+/// reports the same failure instead of inventing a value.
+pub fn Stack.pop<T>(mut s: Stack<T>) -> T fails { std.NotFound } {
+    s.items.pop()?
+}
+
+pub fn Stack.len<T>(s: Stack<T>) -> u64 {
+    s.items.len()
+}
+
+/// `get_cloned` copies the value out, so this one method adds the `std.Clone`
+/// bound. The other methods stay open to any `T`.
+pub fn Stack.peek<T: std.Clone>(s: Stack<T>) -> Option<T> {
+    let last = s.items.len()
+    if last == 0 { .None } else { s.items.get_cloned(last - 1) }
+}
+
+test "last in, first out" {
+    let s: Stack<u64> = Stack.new()
+    s.push(7)
+    s.push(9)
+    assert s.len() == 2
+    assert (s.pop() ?? 0) == 9
+    assert s.len() == 1
+    assert (s.peek() ?? 0) == 7
+}
+
+test "text works too" {
+    let s: Stack<str> = Stack.new()
+    s.push("ridge")
+    assert (s.peek() ?? "none") == "ridge"
+}
