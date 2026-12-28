@@ -73,9 +73,9 @@ $ blood profile app.main --against ./app_lto --runs 8
 
 ## What does not compile (or fails `blood bench`) {#profiling-compile-errors}
 
-Every public `bench_*` function discovered by `blood bench` must have the exact signature `(mut b: std.perf.Bencher) -> u64`, with **no** `needs`, `fails`, `requires`, or type parameters. If a matched benchmark declares a service requirement, `blood bench` aborts with exit code `1` (`unsupported_service_needs` in `--json`) before running any benchmarks:
+Every public `bench_*` function discovered by `blood bench` must have the exact signature `(mut b: std.perf.Bencher) -> u64`, with **no** `needs`, `fails`, `requires`, or type parameters. The compiler accepts the file below; the harness is the part that refuses it. `blood bench` prints `excluded 1 benchmark that declares needs:`, names the function and the service, and keeps running the other benchmarks. It never wires a clock or a file system into a timing loop:
 
-```blood title="bad_bench.blood" status="compile-error"
+```blood title="bad_bench.blood"
 namespace bad_bench
 
 // Invalid benchmark: bench_* functions cannot declare `needs`, `fails`, or generics.

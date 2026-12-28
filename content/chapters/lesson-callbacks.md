@@ -62,7 +62,7 @@ fn make_adder(offset: u64) -> fn(u64) -> u64 {
 }
 ```
 
-This fails at compile time (`unsupported:closure`): `offset` lives on `make_adder`'s stack frame, which disappears the moment `make_adder` returns. Rather than silently allocating a heap box behind your back, Blood rejects the escape. When you need to store behavior plus state, store the state in a `struct` (which you will build in Chapter 4).
+This fails at compile time. Blood reports an unsupported closure: a closure can be stored or returned only as `fn(T) -> R`, and only if it captures nothing. `offset` lives on `make_adder`'s stack frame, which disappears the moment `make_adder` returns. Rather than silently allocating a heap box behind your back, Blood rejects the escape. When you need to store behavior plus state, store the state in a `struct` (which you will build in Chapter 4).
 
 ```deep-dive label="CONCEPT DEEP DIVE" title="Why second-class callbacks matter for performance"
 In garbage-collected languages, passing a capturing closure into a helper like `xs.filter { x => x > limit }` often allocates a small environment object on the heap. In Blood, second-class callbacks (`T -> U`) borrow the caller's stack frame directly and are guaranteed never to outlive the call—giving you expressive higher-order code with zero hidden allocations.

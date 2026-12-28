@@ -43,23 +43,27 @@ Notice how easy it is to slip an `=` into the range operator and change the mean
 
 Look closely at row `n = 0`: both ranges return `0`, so a test that only checks `sum_below(0) == 0` would **not** catch an accidental `0..=n`. Testing `sum_below(4) == 6` (or even `sum_below(1) == 0`) immediately exposes the extra iteration.
 
-### This code does not compile!
+### A number is not a sequence
 
-Blood refuses to guess the width or signedness of a numeric literal when nothing constrains it. If you omit `: u64` on `total` and never tie it to a typed variable, or if you forget that `for` yields a read-only loop variable, the compiler stops you before runtime:
+`for` walks a sequence. A bare number is not one. Write `for i in 4` and the compiler refuses the file:
 
 ```blood title="bad.blood" status="compile-error"
 namespace lesson_loops
 
 fn bad_sum() -> u64 {
-    let total = 0
-    for i in 0..4 {
+    let total: u64 = 0
+    for i in 4 {
         total = total + i
     }
     total
 }
 ```
 
-In `bad_sum`, `0..4` has no typed bound (unlike `0..n` where `n: u64` constrains `i`), so the literal `4` and `total` can trigger `untyped_literal` unless annotated (`let total: u64 = 0`, `0u64..4`). Annotating the accumulator's type (`let total: u64 = 0`) documents the integer width right where the reader looks first.
+Blood reports `untyped_literal` on `4`: the literal has no type from its slot, because the right-hand side of `in` must be a range or a collection. Write `0..4` or `0..=4`.
+
+```deep-dive label="TYING THE LITERAL" title="Why `0..4` is accepted"
+A bare `4` stands alone, so nothing fixes its width. Inside `0..4` the range gives the literal a slot, and Blood accepts it. In `0..n`, the parameter `n: u64` also fixes the type of `i`. Keep the annotation on the accumulator (`let total: u64 = 0`) anyway: it tells the reader the exact width at the line where the value first exists.
+```
 
 ## Walking collections with `for`
 

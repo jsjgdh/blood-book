@@ -74,19 +74,21 @@ $ blood build my_pkg --emit cdylib --emit-header out.h -o libmy_pkg.so
 
 ### Nullable scalar out-parameters with `Option<T>`
 
-Blood allows safe scalar out-params with `mut x: i32` (non-null `int32_t *`), but refuses `Option<i32>` for nullable scalar pointers:
+Blood has one clear way to write a scalar out-parameter: `mut x: i32` becomes a non-null `int32_t *`. For a pointer that C may set to `NULL`, write `Option<std.ffi.MutPtr<i32>>`. `Option<i32>` is not a C pointer, so an exported function cannot declare it:
 
 ```blood title="bad_out_param.blood" status="compile-error"
 namespace bad_out_param
 
-extern service BadC {
-    // Rejected: Option<i32> is not a nullable C pointer.
-    fn get_status(out_code: Option<i32>) -> i32 = "c_get_status"
+@export("get_status")
+pub fn get_status(out_code: Option<i32>) -> i32 {
+    0
 }
 ```
 
-```deep-dive label="COMPILER DIAGNOSTIC" title="invalid_ffi_option_scalar"
-Use `mut out_code: i32` for a non-null `int32_t *` out-parameter, `Option<std.ffi.MutPtr<i32>>` for a nullable `int32_t *`, or `std.ffi.MutPtr<i32>` for an aliased or C-retained non-null pointer.
+Blood refuses the file with `extern_signature`: parameter 1 does not cross to C. The message lists what a C parameter may be: a scalar, a slice of flat elements, a handle, a flat `@repr(C)` record, or an `Option` of a handle or a record.
+
+```deep-dive label="COMPILER DIAGNOSTIC" title="extern_signature"
+Use `mut out_code: i32` for a non-null `int32_t *` out-parameter, `Option<std.ffi.MutPtr<i32>>` for a nullable `int32_t *`, or `std.ffi.MutPtr<i32>` for an aliased or C-retained non-null pointer. An `extern service` import accepts `Option<i32>` in its declaration, but nothing in C tells the two sides who writes the pointer, so keep the same rule on both sides.
 ```
 
 ### Exporting fallible or generic functions

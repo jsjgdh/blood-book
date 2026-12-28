@@ -51,19 +51,18 @@ Because Blood is pre-alpha, be equally explicit in your README about which targe
 
 ## Step 2: Capability Violations Fail Before Packaging {#release-cap-check}
 
-Setting `caps` in `package.blood` is not documentation—it is an active build-time security boundary. If your manifest declares `caps: [.Fs, .Stdio, .Env]` and a later change tries to `provide { std.sys.Net }` inside `main`, `blood check` rejects the build before a binary can ever be packaged:
+Setting `caps` in `package.blood` is not documentation—it is an active build-time security boundary. If your manifest declares `caps: [.Fs, .Stdio, .Env]` and a later change needs `std.sys.Net` in `main`, `blood check` rejects the build before a binary can ever be packaged:
 
-```blood title="bad_release_cap.blood" status="compile-error"
+```blood title="bad_release_cap.blood" status="compile-error" manifest="caps: [.Fs, .Stdio, .Env]"
 namespace bloodgrep
 
 // package.blood declares: caps: [.Fs, .Stdio, .Env]
-pub fn main() -> u8 {
-    // Error: `.Net` is not granted in `package.blood`'s `caps` list!
-    provide { std.sys.Net } {
-        0
-    }
+pub fn main() -> u8 needs { std.sys.Net } {
+    0
 }
 ```
+
+Blood reports `service_wiring`: cannot provide `std.sys.Net`, because the package does not declare the capability `.Net`. The hint names the fix: add the capability to `caps: [...]` in `package.blood`, or provide only the layers you really need.
 
 Remember two subtle rules from `blood guide packages`:
 
