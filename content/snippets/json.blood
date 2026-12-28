@@ -1,0 +1,24 @@
+namespace intake
+
+@derive(std.Json)
+pub struct Request {
+    pub beds: u64
+}
+
+priv fn allowed(r: Request) -> bool {
+    r.beds >= 1 && r.beds <= 8
+}
+
+test "independent input and round trip" {
+    let r = std.json.decode<Request>(r#"{"beds":2}"#)?
+    assert allowed(r)
+    let wire = std.json.encode(r)
+    let again = std.json.decode<Request>(wire)?
+    assert again.beds == r.beds
+}
+
+test "valid document outside the policy" {
+    let r = std.json.decode<Request>(r#"{"beds":9}"#)?
+    assert !allowed(r)
+    assert (try std.json.decode<Request>("{")) is .Err
+}

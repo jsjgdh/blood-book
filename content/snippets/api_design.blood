@@ -1,0 +1,26 @@
+namespace lodge
+
+pub struct Room {
+    priv free: u64
+}
+
+pub fn create(capacity: u64) -> Room {
+    Room { free: capacity }
+}
+
+pub fn available(room: Room) -> u64 { room.free }
+
+pub fn book(mut room: Room, count: u64) -> bool {
+    if count > room.free { return false }
+    room.free -= count
+    true
+}
+
+test "a rejection preserves the last bed" {
+    let room = create(3)
+    assert book(mut room, 2)
+    assert !book(mut room, 2)
+    assert available(room) == 1
+    assert book(mut room, 1)
+    assert available(room) == 0
+}

@@ -1,0 +1,22 @@
+namespace lesson_maps_sets
+
+fn frequency(xs: [u64], target: u64) -> u64 {
+    let count: u64 = 0
+    for x in xs { if x == target { count = count + 1 } }
+    count
+}
+
+test "duplicates" { assert frequency([2, 3, 2, 4], 2) == 2 }
+
+test "count and remember distinct markers" {
+    let counts: Map<u64, u64> = Map.new()
+    let distinct: Set<u64> = Set.new()
+    let markers: Vec<u64> = [2, 3, 2, 4]
+    for marker in markers {
+        let old = counts.lookup(marker) ?? 0
+        counts.insert(marker, old + 1)
+        let _ = distinct.insert(marker)
+    }
+    assert distinct.len() == 3
+    assert counts.get(2)? == frequency(markers, 2)
+}

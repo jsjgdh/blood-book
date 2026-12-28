@@ -1,0 +1,66 @@
+namespace bloodgrep
+
+@derive(cli.Command)
+pub struct Args {
+    @cli.Command(positional: true)
+    pub query: str
+    @cli.Command(positional: true)
+    pub path: str
+    @cli.Command(short: "i")
+    pub ignore_case: bool = false
+}
+
+priv fn matches(line: str, query: str, fold: bool) -> bool {
+    if fold {
+        std.text.ascii_lower_str(line).contains(std.text.ascii_lower_str(query))
+    } else {
+        line.contains(query)
+    }
+}
+
+test "original case matters unless requested" {
+    assert !matches("Pine", "pine", false)
+    assert matches("Pine", "pine", true)
+}
+
+pub fn search(args: Args) -> u64
+    needs { std.sys.Fs, std.sys.Stdio }
+    fails { std.sys.IoError, std.Malformed } {
+    let text = std.sys.Fs.read_text(args.path)?
+    let count: u64 = 0
+    for line in text.lines() {
+        if matches(line, args.query, args.ignore_case) {
+            std.sys.Stdio.write_out("$line\n")?
+            count += 1
+        }
+    }
+    count
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        try {
+            let args = cli.try_parse_env_as<Args>("bloodgrep", "0.1.0")?
+            if search(args)? > 0 { 0 } else { 1 }
+        } catch {
+            std.sys.IoError { .. } => {
+                std.sys.Stdio.eprintln("bloodgrep: read or write failed")
+                2
+            }
+            std.Malformed { .. } => {
+                std.sys.Stdio.eprintln("bloodgrep: expected UTF-8")
+                2
+            }
+            usage => cli.report(move usage)
+        }
+    }
+}
+
+test "preserve matching lines and order" {
+    provide { std.sys.MemFs, std.sys.Stdio.Capture } {
+        std.sys.write_text("notes.txt", "Pine\noak\npine ridge\n")?
+        let args = cli.parse<Args>(["-i", "pine", "notes.txt"])?
+        assert search(args)? == 2
+        assert std.sys.Stdio.CaptureControl.stdout_text()? == "Pine\npine ridge\n"
+    }
+}

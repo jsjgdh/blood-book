@@ -1,0 +1,9 @@
+namespace lesson_properties
+
+fn half(n: u64) -> u64 { n / 2 }
+
+test "half property" (seed: u64, mut tape: std.Tape) {
+    let n = tape.pick(1000)
+    assert half(n) * 2 <= n
+    assert n - half(n) * 2 <= 1
+}

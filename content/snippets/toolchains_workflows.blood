@@ -1,0 +1,24 @@
+namespace toolchains_workflows
+
+@derive(Copy, Eq)
+pub enum MigrationStatus {
+    Current
+    UpgradeReady
+    Blocked
+}
+
+pub fn classify_version(current_minor: u64, latest_minor: u64, dirty_tree: bool) -> MigrationStatus {
+    if current_minor >= latest_minor {
+        .Current
+    } else if dirty_tree {
+        .Blocked
+    } else {
+        .UpgradeReady
+    }
+}
+
+test "dirty git tree blocks automatic rewrite" {
+    assert classify_version(25, 25, true) == .Current
+    assert classify_version(24, 25, true) == .Blocked
+    assert classify_version(24, 25, false) == .UpgradeReady
+}

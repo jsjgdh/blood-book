@@ -1,0 +1,8 @@
+namespace lesson_booleans
+
+fn admitted(age: u64) -> bool { age >= 16 }
+
+test "admission" {
+    assert admitted(16)
+    assert !admitted(15)
+}

@@ -1,0 +1,8 @@
+namespace lesson_test_design
+
+fn free_delivery(total: u64) -> bool { total >= 500 }
+
+test "delivery policy" {
+    assert free_delivery(500)
+    assert !free_delivery(499)
+}

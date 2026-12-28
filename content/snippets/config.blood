@@ -1,0 +1,25 @@
+namespace settings
+
+priv fn parse(raw: str) -> u64 {
+    let n = std.num.parse_u64(raw.trim()) ?? 0
+    if n >= 1 && n <= 100 { n } else { 20 }
+}
+
+pub fn limit() -> u64 needs { std.sys.Fs } {
+    let raw = std.sys.Fs.read_text("limit.txt") ?? ""
+    parse(raw)
+}
+
+test "edges of the interval" {
+    assert parse("100") == 100
+    assert parse("101") == 20
+    assert parse("0") == 20
+}
+
+test "a local override" {
+    provide { std.sys.MemFs } {
+        assert limit() == 20
+        std.sys.write_text("limit.txt", " 7\n")?
+        assert limit() == 7
+    }
+}

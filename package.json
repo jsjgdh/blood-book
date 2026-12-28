@@ -1,0 +1,36 @@
+{
+  "name": "blood-book",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "validate": "node scripts/validate-book.mjs",
+    "test": "vitest run",
+    "check": "npm run build",
+    "build": "npm run validate && npm test && tsc && vite build && node scripts/offline.mjs",
+    "preview": "vite preview",
+    "test:blood": "node scripts/test-blood.mjs",
+    "test:browser": "node scripts/browser.mjs",
+    "bridge": "node scripts/bridge.mjs --trusted-local",
+    "check:full": "npm run check && npm run test:browser && npm run test:blood"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^5.1.2",
+    "playwright-core": "1.62.1",
+    "esbuild": "0.25.12"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

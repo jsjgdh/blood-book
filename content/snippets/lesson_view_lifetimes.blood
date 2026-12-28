@@ -1,0 +1,8 @@
+namespace lesson_view_lifetimes
+
+fn prefix(s: str) -> view str { s[0..2] }
+
+test "first bytes" {
+    let text = "blood"
+    assert prefix(text) == "bl"
+}

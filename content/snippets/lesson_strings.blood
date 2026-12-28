@@ -1,0 +1,7 @@
+namespace lesson_strings
+
+fn welcome(name: str) -> str {
+    "Hello, $name"
+}
+
+test "greeting" { assert welcome("Ada") == "Hello, Ada" }

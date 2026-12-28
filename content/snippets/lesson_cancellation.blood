@@ -1,0 +1,8 @@
+namespace lesson_cancellation
+
+fn proceed(cancelled: bool) -> bool { !cancelled }
+
+test "cancelled work" {
+    assert proceed(false)
+    assert !proceed(true)
+}

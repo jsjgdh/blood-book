@@ -1,0 +1,8 @@
+namespace lesson_pure_functions
+
+fn available(used: u64, capacity: u64) -> bool { used < capacity }
+
+test "capacity" {
+    assert available(4, 5)
+    assert !available(5, 5)
+}

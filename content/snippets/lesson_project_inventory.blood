@@ -1,0 +1,9 @@
+namespace lesson_project_inventory
+
+struct Stock { remaining: u64 }
+fn can_reserve(s: Stock, qty: u64) -> bool { qty <= s.remaining }
+
+test "reserve" {
+    assert can_reserve(Stock { remaining: 4 }, 4)
+    assert !can_reserve(Stock { remaining: 4 }, 5)
+}

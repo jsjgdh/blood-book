@@ -1,0 +1,6 @@
+namespace lesson_struct_fields
+
+struct Line { qty: u64, price: u64 }
+fn subtotal(line: Line) -> u64 { line.qty * line.price }
+
+test "line" { assert subtotal(Line { qty: 3, price: 8 }) == 24 }

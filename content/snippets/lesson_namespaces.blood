@@ -1,0 +1,6 @@
+namespace currency
+pub fn unit() -> u64 { 100 }
+namespace duration
+pub fn unit() -> u64 { 60 }
+
+test "separate names" { assert currency.unit() + duration.unit() == 160 }

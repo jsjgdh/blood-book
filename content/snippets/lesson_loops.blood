@@ -1,0 +1,9 @@
+namespace lesson_loops
+
+fn sum_below(n: u64) -> u64 {
+    let total: u64 = 0
+    for i in 0..n { total = total + i }
+    total
+}
+
+test "sum" { assert sum_below(4) == 6 }

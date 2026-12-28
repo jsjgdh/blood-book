@@ -1,0 +1,17 @@
+namespace stations
+
+test "first station" {
+    provide { std.tasks.Tasks.Deterministic } {
+        let source = race {
+            {
+                std.tasks.sleep(std.time.millis(40))?
+                "north"
+            },
+            {
+                std.tasks.sleep(std.time.millis(10))?
+                "south"
+            },
+        }
+        assert source == "south"
+    }
+}

@@ -1,0 +1,23 @@
+namespace ffi_abi
+
+@repr(C)
+@derive(abi.C, Copy, Eq, Show)
+pub struct ColorQuad {
+    pub r: u8
+    pub g: u8
+    pub b: u8
+    pub a: u8
+}
+
+@export("pack_rgba")
+pub fn pack_rgba(q: ColorQuad) -> u32 {
+    (q.r.to_u32() << 24)
+        | (q.g.to_u32() << 16)
+        | (q.b.to_u32() << 8)
+        | q.a.to_u32()
+}
+
+test "pack_rgba matches big-endian RGBA layout" {
+    let crimson = ColorQuad { r: 225, g: 29, b: 72, a: 255 }
+    assert pack_rgba(crimson) == 0xE11D48FF
+}

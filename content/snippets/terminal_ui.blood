@@ -1,0 +1,28 @@
+namespace terminal_ui
+
+@derive(Copy, Eq)
+pub enum Pane {
+    Logs
+    Metrics
+}
+
+@derive(Copy, Eq)
+pub struct StatusModel {
+    pub active: Pane
+    pub unread: u64
+}
+
+pub fn next_pane(model: StatusModel) -> StatusModel {
+    let pane = match model.active {
+        .Logs => Pane.Metrics
+        .Metrics => Pane.Logs
+    }
+    StatusModel { active: pane, unread: 0 }
+}
+
+test "switching panes clears unread count" {
+    let state = StatusModel { active: .Logs, unread: 4 }
+    let updated = next_pane(state)
+    assert updated.active == .Metrics
+    assert updated.unread == 0
+}

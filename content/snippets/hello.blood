@@ -1,0 +1,14 @@
+namespace hut
+
+pub fn greet(name: str) -> str {
+    "Hello, $name!"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let message = greet("Ada")
+    std.sys.Stdio.write_out("$message\n")?
+}
+
+test "greets Ada" {
+    assert greet("Ada") == "Hello, Ada!"
+}

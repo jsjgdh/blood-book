@@ -1,0 +1,7 @@
+namespace lesson_project_library
+
+pub fn offset(page: u64) -> u64 { page * 25 }
+
+test "page offsets" { assert offset(0) == 0
+    assert offset(2) == 50
+}

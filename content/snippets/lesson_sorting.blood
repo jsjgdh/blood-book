@@ -1,0 +1,9 @@
+namespace lesson_sorting
+
+fn ordered(a: u64, b: u64) -> bool { a <= b }
+
+test "order" {
+    assert ordered(2, 7)
+    assert ordered(7, 7)
+    assert !ordered(9, 1)
+}

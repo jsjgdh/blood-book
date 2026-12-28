@@ -1,0 +1,39 @@
+namespace guess
+
+priv fn hint(value: u64, secret: u64) -> str {
+    if value < secret { "Higher" }
+    else if value > secret { "Lower" }
+    else { "Correct" }
+}
+
+test "both sides and a match" {
+    assert hint(9, 10) == "Higher"
+    assert hint(11, 10) == "Lower"
+    assert hint(10, 10) == "Correct"
+}
+
+priv fn turn(raw: str, secret: u64) -> str {
+    let value = std.num.parse_u64(raw) ?? 0
+    if value == 0 || value > 100 { "Enter 1 to 100" }
+    else { hint(value, secret) }
+}
+
+test "reject invalid guesses" {
+    assert turn("ten", 42) == "Enter 1 to 100"
+    assert turn("101", 42) == "Enter 1 to 100"
+    assert turn("42", 42) == "Correct"
+}
+
+pub fn main() fails { std.sys.IoError } {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.is_empty() {
+            std.sys.Stdio.write_out("Usage: guess NUMBER ...\n")?
+        }
+        for raw in args {
+            let reply = turn(raw, 42)
+            std.sys.Stdio.write_out("$reply\n")?
+            if reply == "Correct" { break }
+        }
+    }
+}

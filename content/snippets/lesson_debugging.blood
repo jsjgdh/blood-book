@@ -1,0 +1,5 @@
+namespace lesson_debugging
+
+fn area(w: u64, h: u64) -> u64 { w * h }
+
+test "rectangle" { assert area(4, 3) == 12 }

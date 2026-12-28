@@ -1,0 +1,10 @@
+namespace lesson_decisions
+
+fn shipping(total: u64) -> u64 {
+    if total >= 100 { 0 } else { 5 }
+}
+
+test "shipping cost" {
+    assert shipping(99) == 5
+    assert shipping(100) == 0
+}

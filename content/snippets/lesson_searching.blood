@@ -1,0 +1,13 @@
+namespace lesson_searching
+
+fn contains(xs: [u64], target: u64) -> bool {
+    for x in xs {
+        if x == target { return true }
+    }
+    false
+}
+
+test "search" {
+    assert contains([2, 7, 9], 7)
+    assert !contains([2, 7, 9], 5)
+}

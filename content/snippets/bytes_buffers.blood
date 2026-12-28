@@ -1,0 +1,20 @@
+namespace bytes_buffers
+
+pub fn frame_message(payload: [u8]) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity(4 + payload.len())
+    out.push_u32_be(payload.len().to_u32())
+    out.push_bytes(payload)
+    out
+}
+
+pub fn read_frame_len(raw: [u8]) -> Option<u32> {
+    let r = std.bytes.Reader.new(raw)
+    r.u32_be()
+}
+
+test "length-prefixed frame round-trips header" {
+    let body: [u8; 4] = [66, 76, 79, 68]
+    let framed = frame_message(body)
+    assert framed.len() == 8
+    assert read_frame_len(framed.view_of()) == .Some(4)
+}

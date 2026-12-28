@@ -1,0 +1,6 @@
+namespace lesson_returns
+
+fn discount(n: u64) -> u64 { n / 10 }
+fn final_price(n: u64) -> u64 { n - discount(n) }
+
+test "sale price" { assert final_price(100) == 90 }

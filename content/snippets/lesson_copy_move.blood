@@ -1,0 +1,7 @@
+namespace lesson_copy_move
+
+test "copy number" {
+    let a: u64 = 5
+    let b = a
+    assert a + b == 10
+}

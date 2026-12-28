@@ -1,0 +1,6 @@
+namespace lesson_memory_layout
+
+struct Point { x: u64, y: u64 }
+fn horizontal(p: Point) -> u64 { p.x }
+
+test "point" { assert horizontal(Point { x: 4, y: 9 }) == 4 }

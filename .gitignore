@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.local
+*.log
+# The language checkout is a separate, optional reference repository.
+/blood/
+/.tmp-blood/

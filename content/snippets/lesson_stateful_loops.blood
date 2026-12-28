@@ -1,0 +1,10 @@
+namespace lesson_stateful_loops
+
+fn power_two(n: u64) -> u64 {
+    loop (left: u64 = n, value: u64 = 1) {
+        if left == 0 { break value }
+        continue(left - 1, value * 2)
+    }
+}
+
+test "powers" { assert power_two(3) == 8 }

@@ -1,0 +1,5 @@
+namespace lesson_release_project
+
+pub fn version_major() -> u64 { 1 }
+
+test "release contract" { assert version_major() == 1 }

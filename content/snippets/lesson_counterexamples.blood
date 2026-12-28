@@ -1,0 +1,8 @@
+namespace lesson_counterexamples
+
+fn page_count(n: u64) -> u64 { n / 25 + if n % 25 == 0 { 0 } else { 1 } }
+
+test "all rows fit" (seed: u64, mut tape: std.Tape) {
+    let n = tape.pick(1000)
+    assert page_count(n) * 25 >= n
+}

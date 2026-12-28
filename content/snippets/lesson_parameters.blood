@@ -1,0 +1,5 @@
+namespace lesson_parameters
+
+fn cost(price: u64, count: u64) -> u64 { price * count }
+
+test "cost of three" { assert cost(7, 3) == 21 }

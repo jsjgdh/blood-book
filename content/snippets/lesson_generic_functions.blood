@@ -1,0 +1,5 @@
+namespace lesson_generic_functions
+
+fn apply<T>(x: T, f: T -> T) -> T { f(x) }
+
+test "apply a function" { assert apply(3u64) { n => n + 2 } == 5 }

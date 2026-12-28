@@ -1,0 +1,9 @@
+namespace lesson_complexity
+
+fn comparisons(n: u64, m: u64) -> u64 {
+    let count: u64 = 0
+    for i in 0..n { for j in 0..m { count = count + 1 } }
+    count
+}
+
+test "pairs" { assert comparisons(3, 2) == 6 }

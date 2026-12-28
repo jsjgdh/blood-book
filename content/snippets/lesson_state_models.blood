@@ -1,0 +1,8 @@
+namespace lesson_state_models
+
+fn book(free: bool) -> Option<bool> { if free { .Some(false) } else { .None } }
+
+test "one seat" {
+    assert book(true) is .Some(false)
+    assert book(false) is .None
+}

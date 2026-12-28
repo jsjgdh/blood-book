@@ -1,0 +1,8 @@
+namespace lesson_callbacks
+
+fn transform(n: u64, f: u64 -> u64) -> u64 { f(n) }
+
+test "capture" {
+    let offset: u64 = 3
+    assert transform(4) { n => n + offset } == 7
+}

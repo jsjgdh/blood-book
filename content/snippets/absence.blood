@@ -1,0 +1,15 @@
+namespace visitors
+
+pub fn label(counts: Vec<u64>) -> str {
+    if counts.get_cloned(0) is .Some(n) {
+        "$n visitors"
+    } else {
+        "Missing"
+    }
+}
+
+test "absence is different from zero" {
+    assert label([]) == "Missing"
+    assert label([0]) == "0 visitors"
+    assert label([4, 9]) == "4 visitors"
+}

@@ -1,0 +1,9 @@
+namespace lesson_error_messages
+
+fn bump(mut n: u64) { n = n + 1 }
+
+test "call site" {
+    let n: u64 = 0
+    bump(mut n)
+    assert n == 1
+}

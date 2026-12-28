@@ -1,0 +1,735 @@
+[
+  {
+    "term": "Accumulator",
+    "chapterId": "loops",
+    "short": "A value updated across loop iterations.",
+    "detail": "Start a sum at zero. After each iteration it represents the sum so far.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Argument",
+    "chapterId": "hello-blood",
+    "short": "A value supplied when calling a function.",
+    "detail": "The parameter is the name in the declaration. The argument is what the caller supplies.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Assertion",
+    "chapterId": "first-test",
+    "short": "A condition a test expects to be true.",
+    "detail": "Choose examples that would fail for a plausible mistake.",
+    "category": "Verification"
+  },
+  {
+    "term": "Benchmark",
+    "chapterId": "performance",
+    "short": "A repeatable workload used to compare implementations.",
+    "detail": "Check the output first, then keep the workload fixed across measurements.",
+    "category": "Toolchain"
+  },
+  {
+    "term": "Binding",
+    "chapterId": "bindings-mutability",
+    "short": "A name introduced with let.",
+    "detail": "A later assignment can update what a local name holds.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Call-Site Intent",
+    "category": "Syntax",
+    "short": "Requiring `mut` or `move` at every non-method call site that mutates or consumes an argument.",
+    "detail": "A named argument passed to a mutating helper needs mut. Method calls can supply the receiver mode automatically.",
+    "chapterId": "bindings-mutability",
+    "code": "bump(mut count)\nclose(move fd)"
+  },
+  {
+    "term": "Closure",
+    "chapterId": "functions-closures",
+    "short": "A small function that can refer to the surrounding scope.",
+    "detail": "A trailing block can supply a callback to a collection operation.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Exit status",
+    "chapterId": "release",
+    "short": "A number a process gives back to its caller.",
+    "detail": "The search project distinguishes matches, no matches and errors.",
+    "category": "Toolchain"
+  },
+  {
+    "term": "fails { ... }",
+    "category": "Effects",
+    "short": "Declares the exhaustive set of recoverable error types a function can raise via `fail` or `?`.",
+    "detail": "Callers must handle every error in the row with `?`, `??`, or `try ... catch` (else `unhandled_failure`).",
+    "chapterId": "typed-failures"
+  },
+  {
+    "term": "Function",
+    "chapterId": "hello-blood",
+    "short": "A named operation you can call.",
+    "detail": "Inputs go in parentheses. The final expression of its body can return a result.",
+    "category": "Syntax"
+  },
+  {
+    "term": "linear struct",
+    "category": "Ownership",
+    "short": "A resource type that cannot be silently dropped and must be explicitly consumed on every path.",
+    "detail": "Used for `std.os.Fd`, `Task<T, E>`, `Shared<T>`, and `Channel<T>`. Pair with `defer close(move x)` to prevent `linear_not_consumed` errors.",
+    "chapterId": "linear-arenas-defer"
+  },
+  {
+    "term": "Map",
+    "chapterId": "word-count",
+    "short": "A collection associating keys with values.",
+    "detail": "A lookup can represent a missing key without inventing a value.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Move",
+    "chapterId": "modes",
+    "short": "A transfer of ownership.",
+    "detail": "After transferring an owned string, use the new owner.",
+    "category": "Ownership"
+  },
+  {
+    "term": "needs { ... }",
+    "category": "Effects",
+    "short": "Declares the typed service capabilities a function requires (e.g., `std.sys.Fs`, `std.sys.Clock`).",
+    "detail": "The service list describes requirements at the call boundary. A function can still supply a provider internally or mutate its arguments.",
+    "chapterId": "services-provide",
+    "code": "fn save(p: str) -> () needs { std.sys.Fs } fails { std.sys.IoError }"
+  },
+  {
+    "term": "Option<T>",
+    "chapterId": "absence",
+    "short": "Either a value of type T or no value.",
+    "detail": "Use .Some(x) for a present value and .None for absence.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Origin",
+    "category": "Ownership",
+    "short": "The place(s) in memory a `view` borrows from, inferred automatically by the compiler.",
+    "detail": "Instead of writing `'a` lifetime parameters, Blood tracks which local or parameter each view originated from and ends the loan automatically at the view's last use.",
+    "chapterId": "origins-views",
+    "code": "fn longer(x: str, y: str) -> view str"
+  },
+  {
+    "term": "Property test",
+    "chapterId": "properties",
+    "short": "A check that should hold for a family of inputs.",
+    "detail": "Generated choices can expose cases you overlooked. A passing sample does not exhaust the input space.",
+    "category": "Verification"
+  },
+  {
+    "term": "provide { ... }",
+    "category": "Effects",
+    "short": "Wires concrete service layers (`Host`, `MemFs`, `SimDisk`, `Arena`) into a lexical scope.",
+    "detail": "Automatically orders layer dependencies and tears down stateful layers in LIFO order.",
+    "chapterId": "services-provide"
+  },
+  {
+    "term": "Race",
+    "chapterId": "race",
+    "short": "A choice between concurrent operations.",
+    "detail": "race waits for a result and cancels and joins siblings. race_ok waits for a success.",
+    "category": "Concurrency"
+  },
+  {
+    "term": "Range",
+    "chapterId": "loops",
+    "short": "A sequence of positions or numbers.",
+    "detail": "0..3 visits 0, 1 and 2. The range 0..=3 includes 3 as well.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Refinement Type",
+    "category": "Verification",
+    "short": "A constrained subtype (`type Month = u8 where self >= 1 && self <= 12`).",
+    "detail": "Enables exhaustive `match` without fallback arms, flow-sensitive guard narrowing, and zero-cost niche optimization.",
+    "chapterId": "refinements"
+  },
+  {
+    "term": "Regression test",
+    "chapterId": "debugging",
+    "short": "A test kept to catch an old bug if it returns.",
+    "detail": "Reduce a failure to a small reproducible example first.",
+    "category": "Verification"
+  },
+  {
+    "term": "SimClock & Deterministic Tasks",
+    "category": "Concurrency",
+    "short": "Virtual-time fiber scheduler (`blood test --engine vm`) for reproducible concurrency tests.",
+    "detail": "Use the deterministic task provider with the VM engine. Native scheduling may produce a different order.",
+    "chapterId": "concurrency"
+  },
+  {
+    "term": "Store-Backed Compiler",
+    "category": "Toolchain",
+    "short": "Blood stores work between runs so it can reuse previous results.",
+    "detail": "Disk edits auto-sync into the store so only affected definitions and tests are re-checked.",
+    "chapterId": "installation"
+  },
+  {
+    "term": "Trait",
+    "chapterId": "generics-traits",
+    "short": "A set of operations that a type can implement.",
+    "detail": "A generic bound says what the function needs to do with its type parameter.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Type",
+    "chapterId": "values",
+    "short": "A description of the values a name can hold.",
+    "detail": "For example, u64 holds nonnegative whole numbers. str holds text.",
+    "category": "Syntax"
+  },
+  {
+    "term": "Value",
+    "chapterId": "values",
+    "short": "A piece of data such as 5, true or \"hut\".",
+    "detail": "An expression produces a value. A type describes which operations make sense on it.",
+    "category": "Syntax"
+  },
+  {
+    "term": "verify.Model",
+    "category": "Verification",
+    "short": "Trait for exhaustive state-space model checking via `pkg/verify`.",
+    "detail": "Defines `init`, `actions`, `step`, and `check` invariants; `try_explore` returns `Proof.Proved` or a minimal counterexample trace.",
+    "chapterId": "model-checking-derives"
+  },
+  {
+    "term": "view T",
+    "category": "Ownership",
+    "short": "A read-only, non-owning borrow of a value or slice (`view str`, `[T]`).",
+    "detail": "A view cannot outlive its source. Finish using it before editing or moving that source.",
+    "chapterId": "origins-views"
+  },
+  {
+    "term": "Zero-RC Buffer",
+    "category": "Ownership",
+    "short": "Blood's 24-byte `{ ptr, len, cap }` buffer representation with no hidden refcounting.",
+    "detail": "`Vec<T>` and `str` (<=23B inline) never perform hidden atomic increments or copy-on-write.",
+    "chapterId": "origins-views"
+  },
+  {
+    "term": "Instructions and state",
+    "category": "Syntax",
+    "short": "A recipe gives a fixed sequence of instructions.",
+    "detail": "A program also has state: the information that changes as instructions execute. The same program can produce different answers when it starts with different inputs.",
+    "chapterId": "program-state"
+  },
+  {
+    "term": "Files, folders and the terminal",
+    "category": "Syntax",
+    "short": "A source file is text saved on disk.",
+    "detail": "A folder groups related files; the terminal runs commands in its current folder. The editor changes source, and the compiler reads that source. Save before running a command.",
+    "chapterId": "terminal-files"
+  },
+  {
+    "term": "Values and arithmetic",
+    "category": "Syntax",
+    "short": "Values represent information.",
+    "detail": "An expression calculates a value, such as `7 + 2`. The type tells the compiler which operations are meaningful. Whole-number division loses the fractional part; remainder tells you what is left.",
+    "chapterId": "values-practice"
+  },
+  {
+    "term": "Integer ranges and conversions",
+    "category": "Syntax",
+    "short": "An unsigned integer such as `u8` can represent 0 through 255.",
+    "detail": "A signed integer supports negative values. Choose a type for the domain and check a value before narrowing to a smaller range. Arithmetic outside the supported range may trap.",
+    "chapterId": "numbers"
+  },
+  {
+    "term": "Text and interpolation",
+    "category": "Syntax",
+    "short": "A string is text.",
+    "detail": "Blood's `str` represents UTF-8 text, so the number of bytes can differ from the number of visible characters. Interpolation inserts a value into a string using a dollar sign.",
+    "chapterId": "strings"
+  },
+  {
+    "term": "Booleans and comparisons",
+    "category": "Syntax",
+    "short": "A boolean has two possible values: true and false.",
+    "detail": "A comparison asks a question about values; it does not assign them. A predicate is a function returning a boolean.",
+    "chapterId": "booleans"
+  },
+  {
+    "term": "Choosing with if",
+    "category": "Syntax",
+    "short": "An if expression evaluates a condition, selects one branch and produces the branch value.",
+    "detail": "Both branches must agree with the type expected by the surrounding code. Only the selected branch executes.",
+    "chapterId": "decisions-practice"
+  },
+  {
+    "term": "Combining conditions",
+    "category": "Syntax",
+    "short": "Sometimes a decision depends on two facts.",
+    "detail": "Logical AND requires both; OR requires at least one. Negation reverses a boolean. Give conditions names where the reason for a decision might otherwise be hard to read.",
+    "chapterId": "conditions"
+  },
+  {
+    "term": "Repeating work with for",
+    "category": "Syntax",
+    "short": "A loop executes a block multiple times.",
+    "detail": "A range is a sequence of integers. `0..n` excludes n while `0..=n` includes it. An accumulator carries a result from one iteration to the next.",
+    "chapterId": "loops-practice"
+  },
+  {
+    "term": "Stateful loops",
+    "category": "Syntax",
+    "short": "Use a stateful loop when the next iteration depends on values computed in the current one.",
+    "detail": "The variables in the loop header describe the state. `continue(...)` replaces that state, and `break value` produces the loop result.",
+    "chapterId": "stateful-loops"
+  },
+  {
+    "term": "Tracing and diagnosing bugs",
+    "category": "Syntax",
+    "short": "A bug is a difference between intended and observed behaviour.",
+    "detail": "A small reproducible input is a powerful debugging tool. Trace variable values, inspect the first divergence, and make one change at a time.",
+    "chapterId": "debugging-practice"
+  },
+  {
+    "term": "Parameters and arguments",
+    "category": "Syntax",
+    "short": "A parameter names an input in a function definition.",
+    "detail": "An argument is a value supplied by a particular call. The function's contract tells callers the input types and result type.",
+    "chapterId": "parameters"
+  },
+  {
+    "term": "Return values and expressions",
+    "category": "Syntax",
+    "short": "A function returns a result to its caller.",
+    "detail": "In Blood, the final expression of a block can be its value. This makes tiny functions straightforward; returning a value also makes the function reusable inside a larger expression.",
+    "chapterId": "returns"
+  },
+  {
+    "term": "Scope and local names",
+    "category": "Syntax",
+    "short": "A name can be used only where its binding is visible.",
+    "detail": "Parameters and locals belong to their function; a caller can have a name with the same spelling referring to a different value.",
+    "chapterId": "scope"
+  },
+  {
+    "term": "Recursion and call frames",
+    "category": "Syntax",
+    "short": "A recursive function calls itself on a smaller problem.",
+    "detail": "A base case returns directly and prevents infinite recursion. Each active call has its own parameters and pending work.",
+    "chapterId": "recursion"
+  },
+  {
+    "term": "Your first automated test",
+    "category": "Verification",
+    "short": "A test describes an expected behaviour in executable form.",
+    "detail": "`assert` checks a condition. A test should be independent, repeatable and specific enough to tell you which behaviour broke.",
+    "chapterId": "first-test-practice"
+  },
+  {
+    "term": "Project: unit converter",
+    "category": "Syntax",
+    "short": "A first project should have pure functions that are simple enough to verify without an interface.",
+    "detail": "Define inputs, output units and rounding rules before writing the calculation.",
+    "chapterId": "project-converter"
+  },
+  {
+    "term": "Structs and fields",
+    "category": "Syntax",
+    "short": "A struct groups related values and gives the group a name.",
+    "detail": "Its fields describe the data required to construct a value. A field name communicates meaning that an anonymous sequence of numbers cannot.",
+    "chapterId": "struct-fields"
+  },
+  {
+    "term": "Methods and receivers",
+    "category": "Syntax",
+    "short": "A method is a function associated with a type.",
+    "detail": "In Blood, define a function with a type-qualified name and a receiver parameter. The receiver describes the value the method operates on.",
+    "chapterId": "methods"
+  },
+  {
+    "term": "Enums and alternatives",
+    "category": "Syntax",
+    "short": "An enum describes a fixed set of possible alternatives.",
+    "detail": "A value has one variant at a time; some variants carry data. This models differences such as a pending order versus a shipped order.",
+    "chapterId": "enums"
+  },
+  {
+    "term": "Pattern matching and guards",
+    "category": "Syntax",
+    "short": "Pattern matching both selects a branch and can extract data from an alternative.",
+    "detail": "A guard adds an extra condition. A complete match must cover any values not accepted by the guard.",
+    "chapterId": "matching"
+  },
+  {
+    "term": "Optional values",
+    "category": "Syntax",
+    "short": "An optional value represents presence or absence explicitly.",
+    "detail": "`Option<T>` is useful when something may not exist, such as a first item in an empty collection. A default is a domain decision, not evidence that the missing value was found.",
+    "chapterId": "optionals"
+  },
+  {
+    "term": "Arrays and borrowed slices",
+    "category": "Syntax",
+    "short": "An array stores a fixed number of elements of one type.",
+    "detail": "A slice `[T]` lets a function read a sequence without requiring a particular array length. A slice borrows storage from its caller.",
+    "chapterId": "arrays-slices"
+  },
+  {
+    "term": "Growable vectors",
+    "category": "Syntax",
+    "short": "A vector is an owned growable sequence.",
+    "detail": "Unlike an array it can change length. Growth may move underlying storage, so any live view into the vector matters when you mutate it.",
+    "chapterId": "vectors"
+  },
+  {
+    "term": "Searching a collection",
+    "category": "Syntax",
+    "short": "A linear search visits items in order until it finds what it needs.",
+    "detail": "Its worst-case work grows proportionally to the number of items. A missing result needs an explicit representation.",
+    "chapterId": "searching"
+  },
+  {
+    "term": "Ordering and sortedness",
+    "category": "Syntax",
+    "short": "Sorting arranges values according to a comparison.",
+    "detail": "Before implementing a sorting algorithm, specify whether duplicates are allowed and what ordering means. Test a property of the result as well as an example.",
+    "chapterId": "sorting"
+  },
+  {
+    "term": "Bytes and UTF-8",
+    "category": "Syntax",
+    "short": "A byte is eight bits.",
+    "detail": "UTF-8 encodes Unicode scalar values using one to four bytes. A user-perceived character can even contain multiple scalar values. Therefore byte offsets need a defined boundary policy.",
+    "chapterId": "utf8"
+  },
+  {
+    "term": "Stack, heap and storage",
+    "category": "Ownership",
+    "short": "A call frame holds a function's local execution state.",
+    "detail": "Longer-lived or dynamically sized data may use heap storage. Actual placement depends on compiler and target, so diagrams should be treated as models rather than guaranteed layouts.",
+    "chapterId": "stack-heap"
+  },
+  {
+    "term": "Copying and moving",
+    "category": "Ownership",
+    "short": "Small copyable values can be duplicated without transferring ownership.",
+    "detail": "Heap-owning values have a single owner; a move transfers that responsibility. A clone deliberately creates independent storage.",
+    "chapterId": "copy-move"
+  },
+  {
+    "term": "Read and write access",
+    "category": "Ownership",
+    "short": "A read borrow lets a function inspect a value while the caller keeps ownership.",
+    "detail": "A mutable borrow gives the function exclusive access for writes. Blood makes the latter explicit at ordinary call sites.",
+    "chapterId": "borrowing"
+  },
+  {
+    "term": "Cloning and allocation",
+    "category": "Ownership",
+    "short": "Cloning an owned buffer creates an independently usable owner.",
+    "detail": "That can simplify ownership but it costs time and storage proportional to the data. Prefer a read borrow if you only need to inspect the value.",
+    "chapterId": "clone-cost"
+  },
+  {
+    "term": "Views and their origins",
+    "category": "Ownership",
+    "short": "A view borrows storage without taking ownership.",
+    "detail": "Blood tracks the places that a view could refer to. The lender must outlive the use of the view, and mutation must respect active borrows.",
+    "chapterId": "view-lifetimes"
+  },
+  {
+    "term": "Model predictable failure",
+    "category": "Effects",
+    "short": "A program can receive invalid input even when it is correctly written.",
+    "detail": "A typed failure makes a recoverable problem visible in a signature. Choose error variants around decisions the caller can make.",
+    "chapterId": "failure-design"
+  },
+  {
+    "term": "Recovery and defaults",
+    "category": "Effects",
+    "short": "Recovering from a failure means deciding what to do next.",
+    "detail": "A default is suitable only when it preserves the program's meaning; silently continuing can hide a serious problem.",
+    "chapterId": "failure-defaults"
+  },
+  {
+    "term": "Pure computation and effects",
+    "category": "Effects",
+    "short": "A pure computation derives its result from its inputs and does not need an operating-system service.",
+    "detail": "Keep business rules pure where practical. Put filesystem, randomness and time at explicit boundaries.",
+    "chapterId": "pure-functions"
+  },
+  {
+    "term": "In-memory filesystem tests",
+    "category": "Effects",
+    "short": "A service provider can substitute a controlled implementation for an operating-system dependency.",
+    "detail": "MemFs lets a test construct a file scenario without touching the host filesystem.",
+    "chapterId": "memfs"
+  },
+  {
+    "term": "Generic functions",
+    "category": "Syntax",
+    "short": "A generic function is written for a type parameter rather than a single concrete type.",
+    "detail": "It can only use operations justified by its type and bounds. Blood handles type arguments through inference where possible.",
+    "chapterId": "generic-functions"
+  },
+  {
+    "term": "Callbacks and closures",
+    "category": "Syntax",
+    "short": "A callback is a function supplied as an argument.",
+    "detail": "A closure may capture values from the surrounding scope. Blood distinguishes callable borrowed closures from storable function values; avoid assuming captures can be stored indefinitely.",
+    "chapterId": "callbacks"
+  },
+  {
+    "term": "Splitting names into namespaces",
+    "category": "Syntax",
+    "short": "Namespaces group definitions under qualified names.",
+    "detail": "They help avoid collisions and communicate a module's boundary. Files and namespaces are related but the filename alone does not create a namespace.",
+    "chapterId": "namespaces"
+  },
+  {
+    "term": "Public interfaces and contracts",
+    "category": "Syntax",
+    "short": "A public API is a promise to callers: types, results, dependencies and failure behaviour.",
+    "detail": "Hide implementation details that callers do not need, and test the intended interface instead of private implementation steps.",
+    "chapterId": "api-contracts"
+  },
+  {
+    "term": "Boundary tests and regressions",
+    "category": "Verification",
+    "short": "Inputs at boundaries often expose defects ordinary examples miss.",
+    "detail": "A regression test records a previously observed defect so it cannot quietly return. Assert the outcome required by the specification.",
+    "chapterId": "test-boundaries"
+  },
+  {
+    "term": "Properties and generated inputs",
+    "category": "Verification",
+    "short": "A property describes a condition that must hold for many inputs.",
+    "detail": "Generated tests explore more cases than a handpicked example, but only the specified property and tested domain are covered.",
+    "chapterId": "properties-practice"
+  },
+  {
+    "term": "Shrinking and replay",
+    "category": "Verification",
+    "short": "A counterexample is a concrete input for which a property fails.",
+    "detail": "Shrinking searches for a smaller failing case that is easier to understand. A replay token allows the same generated case to be investigated later.",
+    "chapterId": "counterexamples"
+  },
+  {
+    "term": "Refinements and runtime contracts",
+    "category": "Verification",
+    "short": "A contract states what inputs a function expects and what outputs it guarantees.",
+    "detail": "A refinement restricts the values of a base type. Blood's runtime `requires` and `ensures` contracts should not be presented as formal proofs.",
+    "chapterId": "contracts"
+  },
+  {
+    "term": "Finite-state models",
+    "category": "Verification",
+    "short": "A state model describes possible states and transitions.",
+    "detail": "An invariant is a condition required in every reachable state. Exhaustive exploration only covers the finite model and its defined transitions.",
+    "chapterId": "state-models"
+  },
+  {
+    "term": "Concurrency and parallelism",
+    "category": "Syntax",
+    "short": "Concurrency means coordinating multiple tasks that can make progress during overlapping periods.",
+    "detail": "Parallelism means work actually executes at the same moment. Ordering assumptions become dangerous when independent operations interleave.",
+    "chapterId": "concurrency-intro"
+  },
+  {
+    "term": "Cancellation and resource cleanup",
+    "category": "Syntax",
+    "short": "Cancellation requests that a task stop cooperatively.",
+    "detail": "It is distinct from forcibly destroying a thread; cleanup and partial results must be considered. Blood's structured scopes ensure tasks are joined before the scope returns.",
+    "chapterId": "cancellation"
+  },
+  {
+    "term": "Representation and layout",
+    "category": "Ownership",
+    "short": "Representation describes how values occupy bytes in memory.",
+    "detail": "Alignment, padding and enum representation depend on type and target. Source-level logical models should avoid claiming a precise layout without measurement.",
+    "chapterId": "memory-layout"
+  },
+  {
+    "term": "Measuring performance",
+    "category": "Syntax",
+    "short": "Performance work begins with a reproducible workload and a measurement.",
+    "detail": "Compare outcomes as well as time so an incorrect faster implementation cannot win. Use `blood profile` or `blood bench` on the selected release.",
+    "chapterId": "profiling"
+  },
+  {
+    "term": "Foreign function interfaces",
+    "category": "Syntax",
+    "short": "FFI lets Blood call native functions using an agreed binary interface.",
+    "detail": "Native code is trusted and may violate Blood's ownership assumptions. Know who owns buffers and which symbols and libraries are allowed.",
+    "chapterId": "ffi"
+  },
+  {
+    "term": "WebAssembly as a target",
+    "category": "Syntax",
+    "short": "WebAssembly is a portable binary instruction format with an explicitly supplied host environment.",
+    "detail": "A compiled module may need imports for I/O and memory. Compiling a Blood application to Wasm is distinct from running the Blood compiler itself in the browser.",
+    "chapterId": "wasm"
+  },
+  {
+    "term": "Project: inventory records",
+    "category": "Syntax",
+    "short": "A project combines concepts into a program with a clear domain.",
+    "detail": "Define the record, the query, then tests. Start with a fixed inventory before introducing storage or a user interface.",
+    "chapterId": "project-inventory"
+  },
+  {
+    "term": "Project: persistent task manager",
+    "category": "Syntax",
+    "short": "A task manager is a good way to separate a domain model from the filesystem.",
+    "detail": "Define what counts as complete, then design persistence and error handling around the model. Keep the pure operation testable.",
+    "chapterId": "project-task-manager"
+  },
+  {
+    "term": "Project: reservation verification",
+    "category": "Syntax",
+    "short": "A reservation system is an example where invariants matter more than a particular implementation.",
+    "detail": "Define available capacity, which transitions are permitted and what a rejected operation does to the state.",
+    "chapterId": "project-reservation"
+  },
+  {
+    "term": "Project: search engine",
+    "category": "Syntax",
+    "short": "Before building a command-line search tool, separate matching from file traversal.",
+    "detail": "A pure matcher can be tested using tiny strings. Make an explicit choice about byte offsets, Unicode and case sensitivity.",
+    "chapterId": "project-search"
+  },
+  {
+    "term": "Packaging and release readiness",
+    "category": "Syntax",
+    "short": "A release is a reproducible version of a program that other people can run.",
+    "detail": "Record the compiler version, supported targets, manifest capabilities and expected behaviour. A version number is not evidence that an artifact passed tests.",
+    "chapterId": "release-project"
+  },
+  {
+    "term": "Maps and sets in practice",
+    "category": "Syntax",
+    "short": "A map associates a key with a value.",
+    "detail": "A map associates a key with a value. A set records membership without a value. Use a map when you need a count for each distinct name; use a set when you need to know if a name was seen. This chapter uses a small fixed sequence to understand the frequency rule before choosing a map API.",
+    "chapterId": "maps-sets"
+  },
+  {
+    "term": "Reasoning about algorithmic cost",
+    "category": "Syntax",
+    "short": "An algorithm's cost describes how its work grows with input size.",
+    "detail": "An algorithm's cost describes how its work grows with input size. A linear scan can inspect n elements; a nested scan over two independent lists may perform n times m comparisons. Complexity describes growth, while profiling reveals actual costs.",
+    "chapterId": "complexity"
+  },
+  {
+    "term": "Reading compiler diagnostics",
+    "category": "Syntax",
+    "short": "A diagnostic reports a location, a category and a description of an issue.",
+    "detail": "A diagnostic reports a location, a category and a description of an issue. Start with the earliest relevant error and read the surrounding definition. Several later errors may be consequences of the same first mistake.",
+    "chapterId": "error-messages"
+  },
+  {
+    "term": "Propagating typed failures",
+    "category": "Syntax",
+    "short": "A function can hand a recoverable failure back to its caller using `?`.",
+    "detail": "A function can hand a recoverable failure back to its caller using `?`. This exits the current computation early on failure. A function that propagates an error needs a compatible failure declaration. Keep cleanup in mind when using early exits.",
+    "chapterId": "failure-propagation"
+  },
+  {
+    "term": "Project: reusable pagination library",
+    "category": "Syntax",
+    "short": "A library provides a small, documented contract for other programs.",
+    "detail": "A library provides a small, documented contract for other programs. Design its types, valid ranges, failure policy and tests before publishing. Separate a caller's user interface from the calculation.",
+    "chapterId": "project-library"
+  },
+  {
+    "term": "Testing behaviour rather than implementation",
+    "category": "Syntax",
+    "short": "A useful test encodes an observable promise.",
+    "detail": "A useful test encodes an observable promise. Internal helper names and the precise implementation can change while outcomes remain correct. Tests should fail on plausible bugs and preserve edge cases.",
+    "chapterId": "test-design"
+  },
+  {
+    "term": "std.bytes.Bytes",
+    "category": "Ownership",
+    "short": "Owned mutable byte buffer with zero-copy transfer into `Vec<u8>` or `str`.",
+    "detail": "Build raw byte streams in `std.bytes.Bytes`, slice without copying via `view_of()`, or transfer storage directly with `into_vec()` and `Bytes.into_str(move b)?`.",
+    "chapterId": "bytes-buffers",
+    "code": "let text = Bytes.into_str(move buf)?"
+  },
+  {
+    "term": "std.bytes.Reader",
+    "category": "Syntax",
+    "short": "Zero-allocation `Copy` cursor over a borrowed `[u8]` slice.",
+    "detail": "Parses binary headers (`u16_be`, `u32_le`, `take`, `skip`) without heap allocation. Copying a `Reader` creates a free bookmark.",
+    "chapterId": "bytes-buffers",
+    "code": "let r = std.bytes.Reader.new(raw)\nlet len = r.u32_be()"
+  },
+  {
+    "term": "std.SecureMap",
+    "category": "Ownership",
+    "short": "Hash-flooding resistant map for untrusted keys.",
+    "detail": "Unseeded `Map` and `Set` are fast for trusted keys, while `std.SecureMap<K, V>` defends against hostile key-collision attacks on network or user input.",
+    "chapterId": "idiomatic-blood"
+  },
+  {
+    "term": "pkg/tui",
+    "category": "Toolchain",
+    "short": "Pure-Blood retained-frame cell-grid terminal UI library.",
+    "detail": "Built on slab-free `pkg/terminal` with zero C or GPU dependencies. Provides `tui.Box`, `tui.VList`, `v.text_untrusted` escape safety, and headless `tui.TestApp`.",
+    "chapterId": "terminal-ui"
+  },
+  {
+    "term": "blood rewrite",
+    "category": "Toolchain",
+    "short": "AST-aware migration tool with idempotent syntax upgrade passes.",
+    "detail": "Previews syntax upgrades by default and writes them with `--apply` on a clean Git tree, handling passes such as `leading-dot`, `explicit-visibility`, and `callable-type`.",
+    "chapterId": "toolchains-workflows",
+    "code": "blood rewrite --pass leading-dot --apply"
+  },
+  {
+    "term": "extern service",
+    "category": "Effects",
+    "short": "Capability-gated declaration for calling native C functions.",
+    "detail": "Models C imports as Blood services that require explicit symbol allowlists in `package.blood` (`ffi: Ffi { symbols: [...] }`).",
+    "chapterId": "ffi-wasm-deep",
+    "code": "extern service NativeMath { fn abs_i32(x: i32) -> i32 = \"abs\" }"
+  },
+  {
+    "term": "@derive(sql.Row)",
+    "category": "Toolchain",
+    "short": "Compile-time SQL row decoder for Blood structs.",
+    "detail": "Generates typed row extraction for `pkg/sql` (`bsqlite` and PostgreSQL) so `sql.query_as<T>` returns strongly typed structs.",
+    "chapterId": "sql-databases",
+    "code": "@derive(sql.Row)\npub struct Order { pub customer: str, pub total: i64 }"
+  },
+  {
+    "term": "@derive(http.Api)",
+    "category": "Effects",
+    "short": "Generates a matching HTTP router and typed client from one service.",
+    "detail": "Annotate a `service` with `@derive(http.Api)` and `@http.get(...)` routes to produce `App` and `Client` modules that stay in sync.",
+    "chapterId": "http-apis",
+    "code": "@derive(http.Api)\npub service Users { @http.get(path: \"/users/{id}\") fn get(id: i64) -> User }"
+  },
+  {
+    "term": "http.Call.Loopback",
+    "category": "Verification",
+    "short": "In-memory HTTP transport layer for socket-free API tests.",
+    "detail": "Provide `http.Call.Loopback` alongside your generated `Http.App` to run real client-to-router HTTP tests deterministically without opening OS ports.",
+    "chapterId": "http-apis",
+    "code": "provide { Users.Live, Users.Http.App, http.Call.Loopback } { ... }"
+  },
+  {
+    "term": "@repr(C)",
+    "category": "Syntax",
+    "short": "Guarantees C-compatible struct or enum layout for FFI and Wasm.",
+    "detail": "Pairs with `@derive(abi.C)` and `@export` to cross native C and WebAssembly boundaries safely and emit matching C11 headers.",
+    "chapterId": "ffi-wasm-deep",
+    "code": "@repr(C) @derive(abi.C, Copy)\npub struct ColorQuad { pub r: u8, pub g: u8, pub b: u8, pub a: u8 }"
+  },
+  {
+    "term": "verify.spec",
+    "category": "Verification",
+    "short": "Binds a finite-state `verify.Model<S, A>` for exhaustive model checking.",
+    "detail": "Explores every reachable state from `init` and returns `Proof.Proved` or the shortest counterexample trace.",
+    "chapterId": "model-checking-derives",
+    "code": "let model = verify.spec<Airlock, State, Action>(lock)"
+  }
+]

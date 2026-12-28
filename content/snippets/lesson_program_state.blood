@@ -1,0 +1,7 @@
+namespace lesson_program_state
+
+test "ticket counter" {
+    let tickets: u64 = 8
+    tickets = tickets - 3
+    assert tickets == 5
+}

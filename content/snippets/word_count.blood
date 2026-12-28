@@ -1,0 +1,19 @@
+namespace trails
+
+pub fn count(log: str) -> Map<str, u64> {
+    let votes: Map<str, u64> = Map.new()
+    for line in log.lines() {
+        let name = line.trim()
+        if name.is_empty() { continue }
+        let prior = votes.lookup(name) ?? 0
+        votes.insert(move name, prior + 1)
+    }
+    votes
+}
+
+test "trim, skip and accumulate" {
+    let result = count(" Pine \n\nOak\nPine")
+    assert result.len() == 2
+    assert result.get("Pine")? == 2
+    assert result.get("Oak")? == 1
+}

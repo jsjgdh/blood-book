@@ -1,0 +1,9 @@
+namespace lesson_failure_design
+
+enum BadQty { Zero }
+fn positive(n: u64) -> u64 fails { BadQty } {
+    if n == 0 { fail .Zero }
+    n
+}
+
+test "quantity" { assert (positive(0) ?? 1) == 1 }

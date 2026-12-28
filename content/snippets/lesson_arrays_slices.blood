@@ -1,0 +1,9 @@
+namespace lesson_arrays_slices
+
+fn total(xs: [u64]) -> u64 {
+    let acc: u64 = 0
+    for x in xs { acc = acc + x }
+    acc
+}
+
+test "array sum" { assert total([2, 3, 4]) == 9 }

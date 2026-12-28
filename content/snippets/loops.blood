@@ -1,0 +1,14 @@
+namespace route
+
+pub fn distance(days: u64) -> u64 {
+    let total: u64 = 0
+    for day in 1..=days {
+        total += day
+    }
+    total
+}
+
+test "four days" {
+    assert distance(4) == 10
+    assert distance(1) == 1
+}

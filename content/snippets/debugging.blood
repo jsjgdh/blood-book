@@ -1,0 +1,11 @@
+namespace tickets
+
+pub fn fare(count: u64) -> u64 {
+    count * 4
+}
+
+test "zero, one and three passengers" {
+    assert fare(0) == 0
+    assert fare(1) == 4
+    assert fare(3) == 12
+}

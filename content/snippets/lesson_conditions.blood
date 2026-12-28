@@ -1,0 +1,10 @@
+namespace lesson_conditions
+
+fn enter(ticket: bool, open: bool) -> bool { ticket && open }
+
+test "entry" {
+    assert enter(true, true)
+    assert !enter(true, false)
+    assert !enter(false, true)
+    assert !enter(false, false)
+}

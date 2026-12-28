@@ -1,0 +1,8 @@
+namespace lesson_contracts
+
+type Percent = u64 where self <= 100
+
+test "percentage" {
+    assert Percent.check(100) is .Some(_)
+    assert Percent.check(101) is .None
+}

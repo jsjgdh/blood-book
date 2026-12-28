@@ -1,0 +1,10 @@
+namespace lesson_project_task_manager
+
+struct Task { done: bool }
+fn remaining(tasks: [Task]) -> u64 {
+    let n: u64 = 0
+    for task in tasks { if !task.done { n = n + 1 } }
+    n
+}
+
+test "unfinished tasks" { assert remaining([Task { done: true }, Task { done: false }]) == 1 }

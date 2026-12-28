@@ -1,0 +1,19 @@
+namespace shuttle
+
+pub fn trips(people: u64) -> u64 {
+    let full = people / 8
+    if people % 8 == 0 { full } else { full + 1 }
+}
+
+test "one passenger" {
+    assert trips(1) == 1
+}
+
+test "enough seats with no wasted trip" (seed: u64, mut t: std.Tape) {
+    let people = t.pick(1000)
+    let n = trips(people)
+    assert n * 8 >= people
+    if n > 0 {
+        assert (n - 1) * 8 < people
+    }
+}

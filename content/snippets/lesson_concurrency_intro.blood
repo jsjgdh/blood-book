@@ -1,0 +1,5 @@
+namespace lesson_concurrency_intro
+
+fn work(n: u64) -> u64 { n * n }
+
+test "task independently" { assert work(4) == 16 }

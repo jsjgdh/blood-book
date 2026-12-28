@@ -1,0 +1,11 @@
+namespace lesson_enums
+
+enum State { Pending, Shipped }
+fn label(s: State) -> str {
+    match s {
+        .Pending => "waiting"
+        .Shipped => "sent"
+    }
+}
+
+test "state label" { assert label(.Shipped) == "sent" }

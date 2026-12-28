@@ -1,0 +1,11 @@
+namespace lesson_test_boundaries
+
+fn pages(n: u64) -> u64 {
+    n / 25 + if n % 25 == 0 { 0 } else { 1 }
+}
+
+test "page boundaries" {
+    assert pages(0) == 0
+    assert pages(25) == 1
+    assert pages(26) == 2
+}

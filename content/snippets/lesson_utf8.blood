@@ -1,0 +1,6 @@
+namespace lesson_utf8
+
+test "ascii bytes" {
+    let text = "blood"
+    assert text.len() == 5
+}

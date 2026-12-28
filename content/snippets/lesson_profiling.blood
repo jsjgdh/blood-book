@@ -1,0 +1,5 @@
+namespace lesson_profiling
+
+fn sum_three(a: u64, b: u64, c: u64) -> u64 { a + b + c }
+
+test "baseline" { assert sum_three(2, 3, 4) == 9 }

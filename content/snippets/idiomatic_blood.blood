@@ -1,0 +1,29 @@
+namespace idiomatic_blood
+
+@derive(Copy, Eq, Show)
+pub enum Door {
+    Open
+    Closed
+    Locked
+}
+
+pub fn can_enter(door: Door) -> bool {
+    door is .Open
+}
+
+pub fn active_names(names: [str], enabled: [bool]) -> Vec<str> {
+    let out: Vec<str> = []
+    for i in 0..names.len() {
+        if enabled[i] {
+            out.push(names[i].clone())
+        }
+    }
+    out
+}
+
+test "door enum prevents impossible states" {
+    assert can_enter(.Open)
+    assert !can_enter(.Locked)
+    let picked = active_names(["alpha", "beta"], [true, false])
+    assert picked.len() == 1
+}

@@ -1,0 +1,9 @@
+namespace lesson_failure_propagation
+
+priv fn read_limit(raw: str) -> u64 fails { std.Malformed, std.Overflow } {
+    std.num.parse_u64(raw)?
+}
+
+priv fn limit(raw: str) -> u64 { read_limit(raw) ?? 10 }
+
+test "invalid input" { assert limit("abc") == 10 }

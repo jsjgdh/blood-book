@@ -1,0 +1,13 @@
+namespace picnic
+
+test "share the rolls" {
+    let rolls: u64 = 17
+    let people: u64 = 5
+    let each = rolls / people
+    let left = rolls % people
+    let exact: bool = left == 0
+    assert each == 3
+    assert left == 2
+    assert exact == false
+    assert each * people + left == rolls
+}

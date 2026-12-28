@@ -1,0 +1,14 @@
+namespace counter
+
+priv fn add_one(mut count: u64) {
+    count += 1
+}
+
+test "remember the old count" {
+    let beds: u64 = 3
+    let before = beds
+    beds = beds + 2
+    add_one(mut beds)
+    assert beds == 6
+    assert before == 3
+}

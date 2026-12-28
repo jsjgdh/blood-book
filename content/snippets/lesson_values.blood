@@ -1,0 +1,9 @@
+namespace lesson_values
+
+test "share rolls" {
+    let rolls: u64 = 17
+    let each = rolls / 5
+    let left = rolls % 5
+    assert each == 3
+    assert left == 2
+}

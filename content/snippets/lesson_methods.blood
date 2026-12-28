@@ -1,0 +1,9 @@
+namespace lesson_methods
+
+struct Rect { w: u64, h: u64 }
+fn Rect.area(r: Rect) -> u64 { r.w * r.h }
+
+test "method" {
+    let r = Rect { w: 4, h: 5 }
+    assert r.area() == 20
+}

@@ -1,0 +1,9 @@
+namespace lesson_clone_cost
+
+test "independent buffers" {
+    let a: Vec<u64> = [1, 2]
+    let b = a.clone()
+    b.push(3)
+    assert a.len() == 2
+    assert b.len() == 3
+}

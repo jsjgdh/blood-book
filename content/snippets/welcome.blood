@@ -1,0 +1,8 @@
+namespace arrival
+
+test "beds for tonight" {
+    let guests: u64 = 3
+    let arrivals: u64 = 2
+    let beds = guests + arrivals
+    assert beds == 5
+}

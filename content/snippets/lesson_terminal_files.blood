@@ -1,0 +1,5 @@
+namespace lesson_terminal_files
+
+test "file loaded" {
+    assert 2u64 + 3 == 5
+}

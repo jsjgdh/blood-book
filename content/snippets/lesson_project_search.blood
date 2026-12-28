@@ -1,0 +1,8 @@
+namespace lesson_project_search
+
+fn exact(line: str, query: str) -> bool { line == query }
+
+test "exact match" {
+    assert exact("blood", "blood")
+    assert !exact("Blood", "blood")
+}

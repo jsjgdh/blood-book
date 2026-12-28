@@ -1,0 +1,15 @@
+namespace signboard
+
+pub fn sign(rolls: u64, people: u64) -> str {
+    if people == 0 {
+        "Waiting"
+    } else {
+        let each = rolls / people
+        "$each each"
+    }
+}
+
+test "waiting and serving" {
+    assert sign(17, 0) == "Waiting"
+    assert sign(17, 5) == "3 each"
+}

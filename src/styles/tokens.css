@@ -1,0 +1,99 @@
+:root,
+[data-theme='dark'] {
+  --bg-canvas: #09090b;
+  --bg-surface: #0e0e11;
+  --bg-elevated: #141418;
+  --bg-code: #0c0c0f;
+  --bg-hover: rgba(255, 255, 255, 0.045);
+  --bg-active: rgba(255, 255, 255, 0.075);
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --ink-primary: #f4f4f5;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --ink-faint: #52525b;
+
+  --accent: #e11d48;
+  --accent-bright: #f43f5e;
+  --accent-dim: rgba(225, 29, 72, 0.14);
+  --accent-border: rgba(225, 29, 72, 0.45);
+
+  --ok: #22c55e;
+  --ok-dim: rgba(34, 197, 94, 0.12);
+  --ok-border: rgba(34, 197, 94, 0.35);
+
+  --warn: #f59e0b;
+  --warn-dim: rgba(245, 158, 11, 0.12);
+  --warn-border: rgba(245, 158, 11, 0.35);
+
+  --info: #38bdf8;
+  --info-dim: rgba(56, 189, 248, 0.12);
+
+  /* Blood syntax tokens */
+  --syn-kw: #f472b6;
+  --syn-type: #93c5fd;
+  --syn-fn: #e4e4e7;
+  --syn-str: #86efac;
+  --syn-num: #fdba74;
+  --syn-attr: #fda4af;
+  --syn-comment: #63636e;
+  --syn-op: #a1a1aa;
+  --syn-variant: #c4b5fd;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --header-h: 52px;
+  --sidebar-w: 256px;
+  --rail-w: 312px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+[data-theme='light'] {
+  --bg-canvas: #fafaf9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --bg-code: #f5f5f4;
+  --bg-hover: rgba(9, 9, 11, 0.045);
+  --bg-active: rgba(9, 9, 11, 0.08);
+
+  --border-hairline: rgba(9, 9, 11, 0.09);
+  --border-subtle: rgba(9, 9, 11, 0.14);
+  --border-strong: rgba(9, 9, 11, 0.24);
+
+  --ink-primary: #18181b;
+  --ink-secondary: #52525b;
+  --ink-muted: #71717a;
+  --ink-faint: #a1a1aa;
+
+  --accent: #dc2626;
+  --accent-bright: #b91c1c;
+  --accent-dim: rgba(220, 38, 38, 0.08);
+  --accent-border: rgba(220, 38, 38, 0.35);
+
+  --ok: #16a34a;
+  --ok-dim: rgba(22, 163, 74, 0.1);
+  --ok-border: rgba(22, 163, 74, 0.35);
+
+  --warn: #d97706;
+  --warn-dim: rgba(217, 119, 6, 0.1);
+  --warn-border: rgba(217, 119, 6, 0.35);
+
+  --info: #0284c7;
+  --info-dim: rgba(2, 132, 199, 0.1);
+
+  --syn-kw: #be185d;
+  --syn-type: #1d4ed8;
+  --syn-fn: #18181b;
+  --syn-str: #15803d;
+  --syn-num: #c2410c;
+  --syn-attr: #dc2626;
+  --syn-comment: #71717a;
+  --syn-op: #52525b;
+  --syn-variant: #6d28d9;
+}

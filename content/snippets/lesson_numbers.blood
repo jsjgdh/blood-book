@@ -1,0 +1,8 @@
+namespace lesson_numbers
+
+fn fits_byte(n: u64) -> bool { n <= 255 }
+
+test "byte boundary" {
+    assert fits_byte(255)
+    assert !fits_byte(256)
+}

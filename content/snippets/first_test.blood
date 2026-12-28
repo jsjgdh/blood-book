@@ -1,0 +1,13 @@
+namespace bookings
+
+pub fn reserve(booked: u64, extra: u64) -> u64 {
+    booked + extra
+}
+
+test "request more beds" {
+    assert reserve(2, 3) == 5
+}
+
+test "empty hut" {
+    assert reserve(0, 0) == 0
+}

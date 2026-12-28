@@ -1,0 +1,8 @@
+namespace lesson_stack_heap
+
+fn count() -> u64 {
+    let xs: Vec<u64> = [1, 2, 3]
+    xs.len()
+}
+
+test "length" { assert count() == 3 }

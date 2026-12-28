@@ -1,0 +1,5 @@
+namespace lesson_ffi
+
+fn clamp_small(n: u64) -> u64 { if n > 255 { 255 } else { n } }
+
+test "wrapper boundary" { assert clamp_small(256) == 255 }

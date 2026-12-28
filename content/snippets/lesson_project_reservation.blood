@@ -1,0 +1,10 @@
+namespace lesson_project_reservation
+
+fn permits(booked: u64, requested: u64, capacity: u64) -> bool {
+    if booked > capacity { false } else { requested <= capacity - booked }
+}
+
+test "no overbooking" {
+    assert permits(3, 2, 5)
+    assert !permits(3, 3, 5)
+}

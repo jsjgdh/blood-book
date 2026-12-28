@@ -1,0 +1,10 @@
+namespace lesson_memfs
+
+fn setting() -> str needs { std.sys.Fs } { std.sys.Fs.read_text("setting.txt") ?? "default" }
+
+test "reads setting" {
+    provide { std.sys.MemFs } {
+        std.sys.write_text("setting.txt", "quiet")?
+        assert setting() == "quiet"
+    }
+}

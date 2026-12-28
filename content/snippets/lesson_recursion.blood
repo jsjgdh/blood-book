@@ -1,0 +1,9 @@
+namespace lesson_recursion
+
+fn factorial(n: u64) -> u64 {
+    if n <= 1 { 1 } else { n * factorial(n - 1) }
+}
+
+test "factorial values" { assert factorial(3) == 6
+    assert factorial(0) == 1
+}

@@ -1,0 +1,9 @@
+namespace lesson_borrowing
+
+fn bump(mut n: u64) { n = n + 1 }
+
+test "increment" {
+    let n: u64 = 2
+    bump(mut n)
+    assert n == 3
+}

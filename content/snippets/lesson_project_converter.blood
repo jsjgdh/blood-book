@@ -1,0 +1,9 @@
+namespace lesson_project_converter
+
+fn minutes(hours: u64) -> u64 { hours * 60 }
+
+test "convert hours" {
+    assert minutes(0) == 0
+    assert minutes(1) == 60
+    assert minutes(3) == 180
+}

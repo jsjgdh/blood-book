@@ -1,0 +1,8 @@
+namespace lesson_failure_defaults
+
+fn parse_size(s: str) -> u64 { std.num.parse_u64(s) ?? 25 }
+
+test "size" {
+    assert parse_size("7") == 7
+    assert parse_size("oops") == 25
+}

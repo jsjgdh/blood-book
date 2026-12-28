@@ -1,0 +1,11 @@
+// No lifetime parameters needed — Blood infers origin = { x, y }
+namespace demo
+
+pub fn longer(x: str, y: str) -> view str {
+    if x.len() >= y.len() { x } else { y }
+}
+
+test "the result borrows either input" {
+    assert longer("orbit", "sun") == "orbit"
+    assert longer("sun", "orbit") == "orbit"
+}

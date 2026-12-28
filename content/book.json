@@ -1,0 +1,1050 @@
+{
+  "title": "The Blood Book",
+  "specVersion": "0.0.25",
+  "repository": "https://github.com/anomalyco/blood",
+  "parts": [
+    {
+      "number": "01",
+      "title": "Start here",
+      "chapters": [
+        {
+          "id": "welcome",
+          "section": "1.1",
+          "file": "00-01-welcome.md",
+          "label": "Reading your first program"
+        },
+        {
+          "id": "program-state",
+          "section": "1.2",
+          "file": "lesson-program-state.md",
+          "label": "Instructions and state",
+          "prerequisite": "welcome"
+        },
+        {
+          "id": "terminal-files",
+          "section": "1.3",
+          "file": "lesson-terminal-files.md",
+          "label": "Files, folders and the terminal",
+          "prerequisite": "program-state"
+        },
+        {
+          "id": "installation",
+          "section": "1.4",
+          "file": "01-01-installation.md",
+          "label": "Installing Blood",
+          "prerequisite": "terminal-files"
+        },
+        {
+          "id": "hello-blood",
+          "section": "1.5",
+          "file": "01-02-hello-blood.md",
+          "label": "Hello, Blood!",
+          "prerequisite": "installation"
+        },
+        {
+          "id": "first-test",
+          "section": "1.6",
+          "file": "first-test.md",
+          "label": "Your first test",
+          "prerequisite": "hello-blood"
+        },
+        {
+          "id": "first-test-practice",
+          "section": "1.7",
+          "file": "lesson-first-test.md",
+          "label": "Can your test catch a bug?",
+          "prerequisite": "first-test"
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "title": "Values and decisions",
+      "chapters": [
+        {
+          "id": "values",
+          "section": "2.1",
+          "file": "values.md",
+          "label": "Values and arithmetic",
+          "prerequisite": "first-test-practice"
+        },
+        {
+          "id": "numbers",
+          "section": "2.2",
+          "file": "lesson-numbers.md",
+          "label": "Integer ranges and conversions",
+          "prerequisite": "values"
+        },
+        {
+          "id": "values-practice",
+          "section": "2.3",
+          "file": "lesson-values.md",
+          "label": "Practice: Division and remainder",
+          "prerequisite": "numbers"
+        },
+        {
+          "id": "strings",
+          "section": "2.4",
+          "file": "lesson-strings.md",
+          "label": "Text and interpolation",
+          "prerequisite": "values-practice"
+        },
+        {
+          "id": "bindings-mutability",
+          "section": "2.5",
+          "file": "02-01-bindings-mutability.md",
+          "label": "Variables and mutation",
+          "prerequisite": "strings"
+        },
+        {
+          "id": "booleans",
+          "section": "2.6",
+          "file": "lesson-booleans.md",
+          "label": "Booleans and comparisons",
+          "prerequisite": "bindings-mutability"
+        },
+        {
+          "id": "decisions",
+          "section": "2.7",
+          "file": "decisions.md",
+          "label": "Making decisions",
+          "prerequisite": "booleans"
+        },
+        {
+          "id": "decisions-practice",
+          "section": "2.8",
+          "file": "lesson-decisions.md",
+          "label": "Choosing with if",
+          "prerequisite": "decisions"
+        },
+        {
+          "id": "conditions",
+          "section": "2.9",
+          "file": "lesson-conditions.md",
+          "label": "Combining conditions",
+          "prerequisite": "decisions-practice"
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "title": "Loops and functions",
+      "chapters": [
+        {
+          "id": "loops",
+          "section": "3.1",
+          "file": "loops.md",
+          "label": "Loops and ranges",
+          "prerequisite": "conditions"
+        },
+        {
+          "id": "loops-practice",
+          "section": "3.2",
+          "file": "lesson-loops.md",
+          "label": "Repeating work with for",
+          "prerequisite": "loops"
+        },
+        {
+          "id": "stateful-loops",
+          "section": "3.3",
+          "file": "lesson-stateful-loops.md",
+          "label": "Stateful loops",
+          "prerequisite": "loops-practice"
+        },
+        {
+          "id": "parameters",
+          "section": "3.4",
+          "file": "lesson-parameters.md",
+          "label": "Parameters and arguments",
+          "prerequisite": "stateful-loops"
+        },
+        {
+          "id": "returns",
+          "section": "3.5",
+          "file": "lesson-returns.md",
+          "label": "Return values and expressions",
+          "prerequisite": "parameters"
+        },
+        {
+          "id": "scope",
+          "section": "3.6",
+          "file": "lesson-scope.md",
+          "label": "Scope and local names",
+          "prerequisite": "returns"
+        },
+        {
+          "id": "functions-closures",
+          "section": "3.7",
+          "file": "02-02-functions-closures.md",
+          "label": "Functions, Expressions & Closures",
+          "prerequisite": "scope"
+        },
+        {
+          "id": "callbacks",
+          "section": "3.8",
+          "file": "lesson-callbacks.md",
+          "label": "Callbacks and closures",
+          "prerequisite": "functions-closures"
+        },
+        {
+          "id": "recursion",
+          "section": "3.9",
+          "file": "lesson-recursion.md",
+          "label": "Recursion and call frames",
+          "prerequisite": "callbacks"
+        },
+        {
+          "id": "debugging",
+          "section": "3.10",
+          "file": "debugging.md",
+          "label": "Finding a bug",
+          "prerequisite": "recursion"
+        },
+        {
+          "id": "debugging-practice",
+          "section": "3.11",
+          "file": "lesson-debugging.md",
+          "label": "Tracing and diagnosing bugs",
+          "prerequisite": "debugging"
+        },
+        {
+          "id": "project-converter",
+          "section": "3.12",
+          "file": "lesson-project-converter.md",
+          "label": "Project: unit converter",
+          "prerequisite": "debugging-practice"
+        },
+        {
+          "id": "guessing-game",
+          "section": "3.13",
+          "file": "01-03-guessing-game.md",
+          "label": "Project: Guess the number",
+          "prerequisite": "project-converter"
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "title": "Modeling data",
+      "chapters": [
+        {
+          "id": "struct-fields",
+          "section": "4.1",
+          "file": "lesson-struct-fields.md",
+          "label": "Structs and fields",
+          "prerequisite": "guessing-game"
+        },
+        {
+          "id": "methods",
+          "section": "4.2",
+          "file": "lesson-methods.md",
+          "label": "Methods and receivers",
+          "prerequisite": "struct-fields"
+        },
+        {
+          "id": "enums",
+          "section": "4.3",
+          "file": "lesson-enums.md",
+          "label": "Enums and alternatives",
+          "prerequisite": "methods"
+        },
+        {
+          "id": "matching",
+          "section": "4.4",
+          "file": "lesson-matching.md",
+          "label": "Pattern matching and guards",
+          "prerequisite": "enums"
+        },
+        {
+          "id": "structs-enums",
+          "section": "4.5",
+          "file": "02-02-structs-enums.md",
+          "label": "Structs, Enums & Pattern Matching",
+          "prerequisite": "matching"
+        },
+        {
+          "id": "absence",
+          "section": "4.6",
+          "file": "absence.md",
+          "label": "Handling missing values",
+          "prerequisite": "structs-enums"
+        },
+        {
+          "id": "optionals",
+          "section": "4.7",
+          "file": "lesson-optionals.md",
+          "label": "Optional values",
+          "prerequisite": "absence"
+        },
+        {
+          "id": "project-inventory",
+          "section": "4.8",
+          "file": "lesson-project-inventory.md",
+          "label": "Project: inventory records",
+          "prerequisite": "optionals"
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "title": "Collections and text",
+      "chapters": [
+        {
+          "id": "arrays-slices",
+          "section": "5.1",
+          "file": "lesson-arrays-slices.md",
+          "label": "Arrays and borrowed slices",
+          "prerequisite": "project-inventory"
+        },
+        {
+          "id": "vectors",
+          "section": "5.2",
+          "file": "lesson-vectors.md",
+          "label": "Growable vectors",
+          "prerequisite": "arrays-slices"
+        },
+        {
+          "id": "collections-text",
+          "section": "5.3",
+          "file": "02-04-collections-text.md",
+          "label": "Collections & Text",
+          "prerequisite": "vectors"
+        },
+        {
+          "id": "bytes-buffers",
+          "section": "5.4",
+          "file": "bytes-buffers.md",
+          "label": "Bytes, Buffers & Zero-Copy I/O",
+          "prerequisite": "collections-text"
+        },
+        {
+          "id": "utf8",
+          "section": "5.5",
+          "file": "lesson-utf8.md",
+          "label": "Bytes and UTF-8",
+          "prerequisite": "bytes-buffers"
+        },
+        {
+          "id": "maps-sets",
+          "file": "lesson-maps-sets.md",
+          "label": "Maps and sets in practice",
+          "section": "5.6",
+          "prerequisite": "utf8"
+        },
+        {
+          "id": "searching",
+          "section": "5.7",
+          "file": "lesson-searching.md",
+          "label": "Searching a collection",
+          "prerequisite": "maps-sets"
+        },
+        {
+          "id": "sorting",
+          "section": "5.8",
+          "file": "lesson-sorting.md",
+          "label": "Ordering and sortedness",
+          "prerequisite": "searching"
+        },
+        {
+          "id": "complexity",
+          "file": "lesson-complexity.md",
+          "label": "Reasoning about algorithmic cost",
+          "section": "5.9",
+          "prerequisite": "sorting"
+        },
+        {
+          "id": "word-count",
+          "section": "5.10",
+          "file": "word-count.md",
+          "label": "Project: Count trail names",
+          "prerequisite": "complexity"
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "title": "Memory and ownership",
+      "chapters": [
+        {
+          "id": "modes",
+          "section": "6.1",
+          "file": "modes.md",
+          "label": "Borrow, mutate or move?",
+          "prerequisite": "word-count"
+        },
+        {
+          "id": "copy-move",
+          "section": "6.2",
+          "file": "lesson-copy-move.md",
+          "label": "Copying and moving",
+          "prerequisite": "modes"
+        },
+        {
+          "id": "borrowing",
+          "section": "6.3",
+          "file": "lesson-borrowing.md",
+          "label": "Read and write access",
+          "prerequisite": "copy-move"
+        },
+        {
+          "id": "clone-cost",
+          "section": "6.4",
+          "file": "lesson-clone-cost.md",
+          "label": "Cloning and allocation",
+          "prerequisite": "borrowing"
+        },
+        {
+          "id": "stack-heap",
+          "section": "6.5",
+          "file": "lesson-stack-heap.md",
+          "label": "Stack, heap and storage",
+          "prerequisite": "clone-cost"
+        },
+        {
+          "id": "view-lifetimes",
+          "section": "6.6",
+          "file": "lesson-view-lifetimes.md",
+          "label": "Views and their origins",
+          "prerequisite": "stack-heap"
+        },
+        {
+          "id": "origins-views",
+          "section": "6.7",
+          "file": "03-01-origins-views.md",
+          "label": "Origins, Views & Permissions",
+          "prerequisite": "view-lifetimes"
+        },
+        {
+          "id": "linear-arenas-defer",
+          "section": "6.8",
+          "file": "03-02-linear-arenas-defer.md",
+          "label": "Linear Types, Arenas & `defer`",
+          "prerequisite": "origins-views"
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "title": "Failure and recovery",
+      "chapters": [
+        {
+          "id": "failure-design",
+          "section": "7.1",
+          "file": "lesson-failure-design.md",
+          "label": "Model predictable failure",
+          "prerequisite": "linear-arenas-defer"
+        },
+        {
+          "id": "typed-failures",
+          "section": "7.2",
+          "file": "04-01-typed-failures.md",
+          "label": "Typed Failures (`fails`, `?`, `??`, `catch`)",
+          "prerequisite": "failure-design"
+        },
+        {
+          "id": "failure-defaults",
+          "section": "7.3",
+          "file": "lesson-failure-defaults.md",
+          "label": "Recovery and defaults",
+          "prerequisite": "typed-failures"
+        },
+        {
+          "id": "failure-propagation",
+          "file": "lesson-failure-propagation.md",
+          "label": "Propagating typed failures",
+          "section": "7.4",
+          "prerequisite": "failure-defaults"
+        },
+        {
+          "id": "error-messages",
+          "file": "lesson-error-messages.md",
+          "label": "Reading compiler diagnostics",
+          "section": "7.5",
+          "prerequisite": "failure-propagation"
+        }
+      ]
+    },
+    {
+      "number": "08",
+      "title": "Services and effects",
+      "chapters": [
+        {
+          "id": "pure-functions",
+          "section": "8.1",
+          "file": "lesson-pure-functions.md",
+          "label": "Pure computation and effects",
+          "prerequisite": "error-messages"
+        },
+        {
+          "id": "services-provide",
+          "section": "8.2",
+          "file": "04-02-services-provide.md",
+          "label": "Services, Layers & `provide`",
+          "prerequisite": "pure-functions"
+        },
+        {
+          "id": "memfs",
+          "section": "8.3",
+          "file": "lesson-memfs.md",
+          "label": "In-memory filesystem tests",
+          "prerequisite": "services-provide"
+        },
+        {
+          "id": "config",
+          "section": "8.4",
+          "file": "config.md",
+          "label": "Project: Reading settings",
+          "prerequisite": "memfs"
+        },
+        {
+          "id": "project-task-manager",
+          "section": "8.5",
+          "file": "lesson-project-task-manager.md",
+          "label": "Project: persistent task manager",
+          "prerequisite": "config"
+        }
+      ]
+    },
+    {
+      "number": "09",
+      "title": "Generics and traits",
+      "chapters": [
+        {
+          "id": "generic-functions",
+          "section": "9.1",
+          "file": "lesson-generic-functions.md",
+          "label": "Generic functions",
+          "prerequisite": "project-task-manager"
+        },
+        {
+          "id": "generics-traits",
+          "section": "9.2",
+          "file": "04-01-generics-traits.md",
+          "label": "Generics, Traits & Methods",
+          "prerequisite": "generic-functions"
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "title": "Engineering a codebase",
+      "chapters": [
+        {
+          "id": "namespaces",
+          "section": "10.1",
+          "file": "lesson-namespaces.md",
+          "label": "Splitting names into namespaces",
+          "prerequisite": "generics-traits"
+        },
+        {
+          "id": "packages-namespaces",
+          "section": "10.2",
+          "file": "04-02-packages-namespaces.md",
+          "label": "Packages, Namespaces & Workspaces",
+          "prerequisite": "namespaces"
+        },
+        {
+          "id": "api-contracts",
+          "section": "10.3",
+          "file": "lesson-api-contracts.md",
+          "label": "Public interfaces and contracts",
+          "prerequisite": "packages-namespaces"
+        },
+        {
+          "id": "api-design",
+          "section": "10.4",
+          "file": "api-design.md",
+          "label": "Design a small public API",
+          "prerequisite": "api-contracts"
+        },
+        {
+          "id": "idiomatic-blood",
+          "section": "10.5",
+          "file": "idiomatic-blood.md",
+          "label": "Idiomatic Blood: Style, Naming & Traps",
+          "prerequisite": "api-design"
+        },
+        {
+          "id": "project-library",
+          "file": "lesson-project-library.md",
+          "label": "Project: reusable pagination library",
+          "section": "10.6",
+          "prerequisite": "idiomatic-blood"
+        },
+        {
+          "id": "json",
+          "section": "10.7",
+          "file": "json.md",
+          "label": "JSON at the boundary",
+          "prerequisite": "project-library"
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "title": "Verification",
+      "chapters": [
+        {
+          "id": "test-design",
+          "file": "lesson-test-design.md",
+          "label": "Testing behaviour rather than implementation",
+          "section": "11.1",
+          "prerequisite": "json"
+        },
+        {
+          "id": "test-boundaries",
+          "section": "11.2",
+          "file": "lesson-test-boundaries.md",
+          "label": "Boundary tests and regressions",
+          "prerequisite": "test-design"
+        },
+        {
+          "id": "refinements",
+          "section": "11.3",
+          "file": "05-01-refinements.md",
+          "label": "Refinement Types & Zero-Cost Niches",
+          "prerequisite": "test-boundaries"
+        },
+        {
+          "id": "contracts",
+          "section": "11.4",
+          "file": "lesson-contracts.md",
+          "label": "Refinements and runtime contracts",
+          "prerequisite": "refinements"
+        },
+        {
+          "id": "properties",
+          "section": "11.5",
+          "file": "properties.md",
+          "label": "Property tests and replay",
+          "prerequisite": "contracts"
+        },
+        {
+          "id": "properties-practice",
+          "section": "11.6",
+          "file": "lesson-properties.md",
+          "label": "Properties and generated inputs",
+          "prerequisite": "properties"
+        },
+        {
+          "id": "counterexamples",
+          "section": "11.7",
+          "file": "lesson-counterexamples.md",
+          "label": "Shrinking and replay",
+          "prerequisite": "properties-practice"
+        },
+        {
+          "id": "state-models",
+          "section": "11.8",
+          "file": "lesson-state-models.md",
+          "label": "Finite-state models",
+          "prerequisite": "counterexamples"
+        },
+        {
+          "id": "model-checking-derives",
+          "section": "11.9",
+          "file": "05-02-model-checking-derives.md",
+          "label": "Model Checking, Shrinking & `@derive`",
+          "prerequisite": "state-models"
+        },
+        {
+          "id": "project-reservation",
+          "section": "11.10",
+          "file": "lesson-project-reservation.md",
+          "label": "Project: reservation verification",
+          "prerequisite": "model-checking-derives"
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "title": "Concurrency",
+      "chapters": [
+        {
+          "id": "concurrency-intro",
+          "section": "12.1",
+          "file": "lesson-concurrency-intro.md",
+          "label": "Concurrency and parallelism",
+          "prerequisite": "project-reservation"
+        },
+        {
+          "id": "concurrency",
+          "section": "12.2",
+          "file": "06-01-concurrency.md",
+          "label": "Structured Concurrency & Deterministic Fibers",
+          "prerequisite": "concurrency-intro"
+        },
+        {
+          "id": "cancellation",
+          "section": "12.3",
+          "file": "lesson-cancellation.md",
+          "label": "Cancellation and resource cleanup",
+          "prerequisite": "concurrency"
+        },
+        {
+          "id": "race",
+          "section": "12.4",
+          "file": "race.md",
+          "label": "Testing deadlines",
+          "prerequisite": "cancellation"
+        }
+      ]
+    },
+    {
+      "number": "13",
+      "title": "Systems programming",
+      "chapters": [
+        {
+          "id": "memory-layout",
+          "section": "13.1",
+          "file": "lesson-memory-layout.md",
+          "label": "Representation and layout",
+          "prerequisite": "race"
+        },
+        {
+          "id": "profiling",
+          "section": "13.2",
+          "file": "lesson-profiling.md",
+          "label": "Measuring performance",
+          "prerequisite": "memory-layout"
+        },
+        {
+          "id": "performance",
+          "section": "13.3",
+          "file": "performance.md",
+          "label": "Profiling and benchmarks",
+          "prerequisite": "profiling"
+        },
+        {
+          "id": "ffi",
+          "section": "13.4",
+          "file": "lesson-ffi.md",
+          "label": "Foreign function interfaces",
+          "prerequisite": "performance"
+        },
+        {
+          "id": "wasm",
+          "section": "13.5",
+          "file": "lesson-wasm.md",
+          "label": "WebAssembly as a target",
+          "prerequisite": "ffi"
+        },
+        {
+          "id": "ffi-wasm-deep",
+          "section": "13.6",
+          "file": "ffi-wasm-deep.md",
+          "label": "FFI, C ABI & WebAssembly",
+          "prerequisite": "wasm"
+        }
+      ]
+    },
+    {
+      "number": "14",
+      "title": "Batteries included: Data & Web",
+      "chapters": [
+        {
+          "id": "metaprogramming-derive",
+          "section": "14.1",
+          "file": "metaprogramming-derive.md",
+          "label": "Compile-Time Metaprogramming & `@derive`",
+          "prerequisite": "ffi-wasm-deep"
+        },
+        {
+          "id": "sql-databases",
+          "section": "14.2",
+          "file": "sql-databases.md",
+          "label": "Databases & Typed SQL (`pkg/sql`)",
+          "prerequisite": "metaprogramming-derive"
+        },
+        {
+          "id": "http-apis",
+          "section": "14.3",
+          "file": "http-apis.md",
+          "label": "HTTP APIs & Loopback Testing (`pkg/http`)",
+          "prerequisite": "sql-databases"
+        }
+      ]
+    },
+    {
+      "number": "15",
+      "title": "Applications and release",
+      "chapters": [
+        {
+          "id": "native-ui",
+          "section": "15.1",
+          "file": "06-02-native-ui.md",
+          "label": "Native UI & Terminal UI (`pkg/ui` & `pkg/tui`)",
+          "prerequisite": "http-apis"
+        },
+        {
+          "id": "terminal-ui",
+          "section": "15.2",
+          "file": "terminal-ui.md",
+          "label": "Terminal UIs with `pkg/tui` & `pkg/terminal`",
+          "prerequisite": "native-ui"
+        },
+        {
+          "id": "project-search",
+          "section": "15.3",
+          "file": "lesson-project-search.md",
+          "label": "Project: search engine",
+          "prerequisite": "terminal-ui"
+        },
+        {
+          "id": "capstone-bloodgrep",
+          "section": "15.4",
+          "file": "07-03-capstone-bloodgrep.md",
+          "label": "Project: Build bloodgrep",
+          "prerequisite": "project-search"
+        },
+        {
+          "id": "toolchains-workflows",
+          "section": "15.5",
+          "file": "toolchains-workflows.md",
+          "label": "Toolchains, Upgrades & `blood rewrite`",
+          "prerequisite": "capstone-bloodgrep"
+        },
+        {
+          "id": "release-project",
+          "section": "15.6",
+          "file": "lesson-release-project.md",
+          "label": "Packaging and release readiness",
+          "prerequisite": "toolchains-workflows"
+        },
+        {
+          "id": "release",
+          "section": "15.7",
+          "file": "release.md",
+          "label": "Test and ship a CLI",
+          "prerequisite": "release-project"
+        }
+      ]
+    }
+  ],
+  "practice": [
+    {
+      "id": "program-state",
+      "chapter": "welcome"
+    },
+    {
+      "id": "terminal-files",
+      "chapter": "installation"
+    },
+    {
+      "id": "strings",
+      "chapter": "hello-blood"
+    },
+    {
+      "id": "first-test-practice",
+      "chapter": "first-test"
+    },
+    {
+      "id": "values-practice",
+      "chapter": "values"
+    },
+    {
+      "id": "numbers",
+      "chapter": "values"
+    },
+    {
+      "id": "scope",
+      "chapter": "bindings-mutability"
+    },
+    {
+      "id": "booleans",
+      "chapter": "decisions"
+    },
+    {
+      "id": "decisions-practice",
+      "chapter": "decisions"
+    },
+    {
+      "id": "conditions",
+      "chapter": "decisions"
+    },
+    {
+      "id": "loops-practice",
+      "chapter": "loops"
+    },
+    {
+      "id": "stateful-loops",
+      "chapter": "loops"
+    },
+    {
+      "id": "parameters",
+      "chapter": "functions-closures"
+    },
+    {
+      "id": "returns",
+      "chapter": "functions-closures"
+    },
+    {
+      "id": "callbacks",
+      "chapter": "functions-closures"
+    },
+    {
+      "id": "recursion",
+      "chapter": "functions-closures"
+    },
+    {
+      "id": "debugging-practice",
+      "chapter": "debugging"
+    },
+    {
+      "id": "test-boundaries",
+      "chapter": "debugging"
+    },
+    {
+      "id": "project-converter",
+      "chapter": "guessing-game"
+    },
+    {
+      "id": "struct-fields",
+      "chapter": "structs-enums"
+    },
+    {
+      "id": "methods",
+      "chapter": "structs-enums"
+    },
+    {
+      "id": "enums",
+      "chapter": "structs-enums"
+    },
+    {
+      "id": "matching",
+      "chapter": "structs-enums"
+    },
+    {
+      "id": "optionals",
+      "chapter": "absence"
+    },
+    {
+      "id": "arrays-slices",
+      "chapter": "collections-text"
+    },
+    {
+      "id": "vectors",
+      "chapter": "collections-text"
+    },
+    {
+      "id": "searching",
+      "chapter": "collections-text"
+    },
+    {
+      "id": "sorting",
+      "chapter": "collections-text"
+    },
+    {
+      "id": "utf8",
+      "chapter": "collections-text"
+    },
+    {
+      "id": "project-inventory",
+      "chapter": "word-count"
+    },
+    {
+      "id": "copy-move",
+      "chapter": "modes"
+    },
+    {
+      "id": "borrowing",
+      "chapter": "modes"
+    },
+    {
+      "id": "clone-cost",
+      "chapter": "modes"
+    },
+    {
+      "id": "stack-heap",
+      "chapter": "origins-views"
+    },
+    {
+      "id": "view-lifetimes",
+      "chapter": "origins-views"
+    },
+    {
+      "id": "memory-layout",
+      "chapter": "origins-views"
+    },
+    {
+      "id": "ffi",
+      "chapter": "linear-arenas-defer"
+    },
+    {
+      "id": "generic-functions",
+      "chapter": "generics-traits"
+    },
+    {
+      "id": "namespaces",
+      "chapter": "packages-namespaces"
+    },
+    {
+      "id": "api-contracts",
+      "chapter": "api-design"
+    },
+    {
+      "id": "failure-design",
+      "chapter": "typed-failures"
+    },
+    {
+      "id": "failure-defaults",
+      "chapter": "typed-failures"
+    },
+    {
+      "id": "pure-functions",
+      "chapter": "services-provide"
+    },
+    {
+      "id": "memfs",
+      "chapter": "services-provide"
+    },
+    {
+      "id": "project-task-manager",
+      "chapter": "config"
+    },
+    {
+      "id": "contracts",
+      "chapter": "refinements"
+    },
+    {
+      "id": "properties-practice",
+      "chapter": "properties"
+    },
+    {
+      "id": "counterexamples",
+      "chapter": "properties"
+    },
+    {
+      "id": "state-models",
+      "chapter": "model-checking-derives"
+    },
+    {
+      "id": "project-reservation",
+      "chapter": "model-checking-derives"
+    },
+    {
+      "id": "concurrency-intro",
+      "chapter": "concurrency"
+    },
+    {
+      "id": "cancellation",
+      "chapter": "race"
+    },
+    {
+      "id": "profiling",
+      "chapter": "performance"
+    },
+    {
+      "id": "wasm",
+      "chapter": "performance"
+    },
+    {
+      "id": "project-search",
+      "chapter": "capstone-bloodgrep"
+    },
+    {
+      "id": "release-project",
+      "chapter": "release"
+    }
+  ]
+}

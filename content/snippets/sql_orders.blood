@@ -1,0 +1,26 @@
+namespace sql_orders
+
+@derive(sql.Row, Eq, Show)
+pub struct Order {
+    pub customer: str
+    pub total: i64
+}
+
+pub fn high_value_orders(min_total: i64) -> Vec<Order> needs { sql.Db } fails { sql.Error } {
+    let query = "SELECT customer, total FROM orders WHERE total > ? ORDER BY total DESC"
+    sql.query_as<Order>(query, [sql.int(min_total)])?
+}
+
+test "find orders over 100 in memory" {
+    provide { std.sys.Clock.Live, sql.sqlite.Memory } {
+        sql.exec_script("CREATE TABLE orders(customer TEXT, total INTEGER)")?
+        let _ = sql.exec(
+            "INSERT INTO orders(customer, total) VALUES(?, ?), (?, ?)",
+            [sql.text("Acme"), sql.int(45), sql.text("Beacon"), sql.int(180)],
+        )?
+        let rows = high_value_orders(100)?
+        assert rows.len() == 1
+        assert rows[0].customer == "Beacon"
+        assert rows[0].total == 180
+    }
+}

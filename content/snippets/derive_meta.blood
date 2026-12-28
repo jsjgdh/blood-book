@@ -1,0 +1,20 @@
+namespace derive_meta
+
+@derive(std.Json, Eq, Show)
+pub struct Observation {
+    @std.Json(rename: "target")
+    pub name: str
+    @std.Json(omit_empty: true)
+    pub crater: Option<str>
+}
+
+test "serialize observation with rename and omit_empty" {
+    let with_crater = Observation { name: "Mimas", crater: .Some("Herschel") }
+    let encoded = std.json.encode(with_crater)
+    assert encoded.contains("\"target\":\"Mimas\"")
+    assert encoded.contains("\"crater\":\"Herschel\"")
+
+    let without_crater = Observation { name: "Mimas", crater: .None }
+    let compact = std.json.encode(without_crater)
+    assert !compact.contains("crater")
+}

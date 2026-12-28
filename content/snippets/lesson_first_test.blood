@@ -1,0 +1,8 @@
+namespace lesson_first_test
+
+fn fee(amount: u64) -> u64 { if amount == 0 { 0 } else { 2 } }
+
+test "fees" {
+    assert fee(0) == 0
+    assert fee(10) == 2
+}

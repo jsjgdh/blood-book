@@ -1,0 +1,11 @@
+namespace lesson_matching
+
+fn score_label(score: Option<u64>) -> str {
+    match score {
+        .Some(n) if n >= 50 => "pass"
+        .Some(_) => "retry"
+        .None => "missing"
+    }
+}
+
+test "scores" { assert score_label(.Some(50)) == "pass" }

@@ -1,0 +1,5 @@
+namespace lesson_api_contracts
+
+pub fn shipping(weight: u64) -> u64 { if weight > 10 { 8 } else { 4 } }
+
+test "public promise" { assert shipping(10) == 4 }
