@@ -1,0 +1,38 @@
+namespace lesson_deadlines
+
+test "a deadline cancels a long sleep" {
+    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {
+        let outcome = try {
+            with_timeout(std.time.seconds(5)) {
+                std.tasks.sleep(std.time.seconds(60))?
+            }
+            "finished"
+        } catch {
+            std.tasks.Timeout { .. } => "timed out"
+            std.tasks.Cancelled { .. } => "cancelled"
+        }
+        assert outcome == "timed out"
+        assert std.sys.Clock.now() >= 5_000_000_000
+    }
+}
+
+test "the shorter arm wins the race" {
+    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {
+        let winner = try {
+            race {
+                {
+                    std.tasks.sleep(std.time.seconds(30))?
+                    "slow"
+                },
+                {
+                    std.tasks.sleep(std.time.seconds(5))?
+                    "fast"
+                },
+            }
+        } catch {
+            std.tasks.Cancelled { .. } => "cancelled"
+        }
+        assert winner == "fast"
+        assert std.sys.Clock.now() == 5_000_000_000
+    }
+}

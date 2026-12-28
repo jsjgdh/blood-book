@@ -715,6 +715,34 @@
           "file": "race.md",
           "label": "Testing deadlines",
           "prerequisite": "cancellation"
+        },
+        {
+          "id": "channels",
+          "section": "12.5",
+          "file": "lesson-channels.md",
+          "label": "Channels and message passing",
+          "prerequisite": "race"
+        },
+        {
+          "id": "deadlines",
+          "section": "12.6",
+          "file": "lesson-deadlines.md",
+          "label": "Deadlines and the first result",
+          "prerequisite": "channels"
+        },
+        {
+          "id": "scope-failures",
+          "section": "12.7",
+          "file": "lesson-scope-failures.md",
+          "label": "Failure inside a scope",
+          "prerequisite": "deadlines"
+        },
+        {
+          "id": "parallel-map",
+          "section": "12.8",
+          "file": "lesson-parallel-map.md",
+          "label": "Project: count matches in parallel",
+          "prerequisite": "scope-failures"
         }
       ]
     },
@@ -727,7 +755,7 @@
           "section": "13.1",
           "file": "lesson-memory-layout.md",
           "label": "Representation and layout",
-          "prerequisite": "race"
+          "prerequisite": "parallel-map"
         },
         {
           "id": "profiling",

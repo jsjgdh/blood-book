@@ -1,0 +1,23 @@
+namespace lesson_parallel_map
+
+test "count matches per line" {
+    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {
+        let lines: Vec<str> = Vec.new()
+        lines.push("ridge river")
+        lines.push("river")
+        lines.push("ridge ridge ridge")
+        let hits = std.tasks.par_map(lines, { line => count_ridge(line) })
+        assert hits.len() == 3
+        assert hits[0] == 1
+        assert hits[1] == 0
+        assert hits[2] == 3
+    }
+}
+
+fn count_ridge(line: str) -> u64 {
+    let total: u64 = 0
+    for word in line.split(" ") {
+        if word == "ridge" { total = total + 1 }
+    }
+    total
+}

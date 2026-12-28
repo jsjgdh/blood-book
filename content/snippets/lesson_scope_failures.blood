@@ -1,0 +1,38 @@
+namespace lesson_scope_failures
+
+enum JobError { Bad }
+
+fn double(n: u64) -> u64 fails { JobError } {
+    if n == 0 { fail .Bad }
+    n * 2
+}
+
+test "a failing arm cancels the other and reports" {
+    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {
+        let got = try {
+            all {
+                double(1)?,
+                double(0)?,
+            }
+        } catch {
+            JobError.Bad { .. } => (0u64, 0u64)
+        }
+        assert got.0 == 0
+        assert got.1 == 0
+    }
+}
+
+test "both arms succeed" {
+    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {
+        let pair = try {
+            all {
+                double(2)?,
+                double(3)?,
+            }
+        } catch {
+            JobError.Bad { .. } => (0u64, 0u64)
+        }
+        assert pair.0 == 4
+        assert pair.1 == 6
+    }
+}

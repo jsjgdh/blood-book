@@ -1,0 +1,23 @@
+namespace lesson_channels
+
+test "channel passes values" {
+    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {
+        let ch = std.sync.Channel.new<u64>(4)
+        let sink = ch.sink()
+        scope {
+            let producer = fork {
+                let s = std.sync.Sink.share(sink)
+                assert s.send(7).is_ok()
+                assert s.send(9).is_ok()
+                std.sync.Sink.release(move s)
+            }
+            let a = ch.recv() ?? 0u64
+            let b = ch.recv() ?? 0u64
+            std.tasks.Task.join_ok(move producer)
+            std.sync.Sink.release(move sink)
+            std.sync.Channel.release(move ch)
+            assert a == 7
+            assert b == 9
+        }
+    }
+}
