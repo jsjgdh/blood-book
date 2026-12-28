@@ -30,9 +30,9 @@ Inside a scope, `fork { expr }` starts a child task and returns a **linear `Task
 
 | Operation | Signature / Behavior |
 |---|---|
-| `Task.join(move t)` | Waits for `t` and returns `Result<T, E>`, consuming the linear handle. |
-| `Task.join_ok(move t)` | Waits for an infallible task and returns `T` directly, consuming `t`. |
-| `Task.cancel(move t)` | Requests cooperative cancellation and consumes `t`; the enclosing `scope` still joins it before exiting. |
+| `std.tasks.Task.join(move t)` | Waits for `t` and returns `Result<T, E>`, consuming the linear handle. |
+| `std.tasks.Task.join_ok(move t)` | Waits for an infallible task and returns `T` directly, consuming `t`. |
+| `std.tasks.Task.cancel(move t)` | Requests cooperative cancellation and consumes `t`; the enclosing `scope` still joins it before exiting. |
 | `Task.is_finished(t)` | Non-blocking poll returning `bool` without consuming `t` (`false` if trapped—never busy-spin on it). |
 
 ```blood title="src/tasks.blood"
@@ -40,7 +40,7 @@ pub fn fetch_both() -> (u64, u64) needs { std.tasks.Tasks } {
     scope {
         let a = fork { compute_left() }
         let b = fork { compute_right() }
-        (Task.join_ok(move a), Task.join_ok(move b))
+        (std.tasks.Task.join_ok(move a), std.tasks.Task.join_ok(move b))
     }
 }
 
@@ -52,7 +52,7 @@ pub fn bounded_batch(ids: [u64]) -> Vec<u64> needs { std.tasks.Tasks } {
         }
         let out = Vec.with_capacity<u64>(ids.len())
         handles.drain_with { move t =>
-            out.push(Task.join_ok(move t))
+            out.push(std.tasks.Task.join_ok(move t))
         }
         out
     }
@@ -69,14 +69,14 @@ If you fork a task and forget to join or cancel it—even on an early return pat
   "filename": "src/orphan_refusal.blood",
   "statusLabel": "Illustrative diagnostic",
   "statusTone": "error",
-  "code": "pub fn run_audit(payload: [u8]) -> u64 needs { std.tasks.Tasks } {\n    scope {\n        let t = fork { compute_digest(payload) }\n        if payload.len() == 0 {\n            return 0\n        }\n        Task.join_ok(move t)\n    }\n}",
+  "code": "pub fn run_audit(payload: [u8]) -> u64 needs { std.tasks.Tasks } {\n    scope {\n        let t = fork { compute_digest(payload) }\n        if payload.len() == 0 {\n            return 0\n        }\n        std.tasks.Task.join_ok(move t)\n    }\n}",
   "diagnostic": {
     "afterLine": 5,
     "code": "linear_not_consumed",
     "title": "linear value `t` of type `Task<u64, Never>` is not consumed on this exit path",
     "lines": [
       "note: `fork { ... }` returns a linear `Task<T, E>` that must be explicitly joined or cancelled",
-      "help: call `Task.cancel(move t)` before returning early, or check `payload.len() == 0` before `fork`"
+      "help: call `std.tasks.Task.cancel(move t)` before returning early, or check `payload.len() == 0` before `fork`"
     ],
     "severity": "error"
   },
@@ -102,7 +102,7 @@ If you fork a task and forget to join or cancel it—even on an early return pat
         "edge": "early return without consuming `t`",
         "label": "Compile Error: `linear_not_consumed`"
       },
-      "caption": "Pass `move t` to `Task.join`, `Task.join_ok`, or `Task.cancel`."
+      "caption": "Pass `move t` to `std.tasks.Task.join`, `std.tasks.Task.join_ok`, or `std.tasks.Task.cancel`."
     },
     {
       "label": "Scope Exit Barrier",
@@ -134,7 +134,7 @@ pub fn hedged_read(primary: str, mirror: str) -> str
     needs { std.tasks.Tasks, std.sys.Net }
     fails { std.sys.IoError, std.tasks.Timeout }
 {
-    with_timeout(std.time.Duration.from_millis(250)) {
+    with_timeout(std.time.millis(250)) {
         race_ok {
             fetch_from(primary),
             fetch_from(mirror),
@@ -206,7 +206,7 @@ pub fn sum_pipeline(inputs: [u64]) -> u64
                 .Err(.Closed) => break acc,
             }
         }
-        Task.join(move producer)?
+        std.tasks.Task.join(move producer)?
         acc
     }
     std.sync.Channel.release(move ch)
@@ -239,7 +239,7 @@ Because Blood separates `std.tasks.Tasks` and `std.sys.Clock` from their concret
       "summary": "Wall-clock tests either stall CI for real seconds or use fragile millisecond margins. Blood advances `SimClock` instantly in virtual time.",
       "otherLangLabel": "Flaky Wall-Clock Async Test (JS / Rust / Go)",
       "otherCode": "// Shrinks production 60s timeout to 50ms just for tests\ntest(\"timeout fires\", async () => {\n  const t0 = Date.now();\n  await expect(withTimeout(50, () => sleep(120))).rejects.toThrow();\n  // Flakes on slow CI runners if GC pauses > 70ms\n  expect(Date.now() - t0).toBeLessThan(100);\n});",
-      "bloodCode": "test \"60s sleep finishes instantly in virtual time\" {\n    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {\n        std.tasks.sleep(std.time.Duration.from_secs(60))\n        assert std.sys.Clock.now() >= 60_000_000_000\n    }\n}"
+      "bloodCode": "test \"60s sleep finishes instantly in virtual time\" {\n    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {\n        std.tasks.sleep(std.time.seconds(60))\n        assert std.sys.Clock.now() >= 60_000_000_000\n    }\n}"
     },
     {
       "id": "race-ordering",
@@ -247,7 +247,7 @@ Because Blood separates `std.tasks.Tasks` and `std.sys.Clock` from their concret
       "summary": "OS thread schedulers make timing races non-reproducible. VM fibers resolve timer races strictly by virtual timestamp.",
       "otherLangLabel": "OS-Scheduled Race Test",
       "otherCode": "// Outcome depends on OS thread wakeup jitter\nconst winner = await Promise.race([\n  sleep(15).then(() => \"slow\"),\n  sleep(10).then(() => \"fast\"),\n]);\n// Under heavy CPU load, \"slow\" can still win!\nassert.equal(winner, \"fast\");",
-      "bloodCode": "test \"shorter virtual sleep always wins race\" {\n    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {\n        let winner = race {\n            {\n                std.tasks.sleep(std.time.Duration.from_secs(30))\n                \"slow\"\n            },\n            {\n                std.tasks.sleep(std.time.Duration.from_secs(5))\n                \"fast\"\n            },\n        }\n        assert winner == \"fast\"\n        assert std.sys.Clock.now() == 5_000_000_000\n    }\n}"
+      "bloodCode": "test \"shorter virtual sleep always wins race\" {\n    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {\n        let winner = race {\n            {\n                std.tasks.sleep(std.time.seconds(30))\n                \"slow\"\n            },\n            {\n                std.tasks.sleep(std.time.seconds(5))\n                \"fast\"\n            },\n        }\n        assert winner == \"fast\"\n        assert std.sys.Clock.now() == 5_000_000_000\n    }\n}"
     }
   ]
 }
@@ -279,7 +279,7 @@ PASS  shorter virtual sleep always wins race (0.2ms)
         { "id": "c", "label": "So it avoids declaring `needs { std.tasks.Tasks }`." }
       ],
       "correctId": "a",
-      "explanation": "Making `Task<T, E>` linear guarantees at compile time that every forked task is either joined (`Task.join`/`join_ok`) or explicitly cancelled (`Task.cancel`) on every control-flow path."
+      "explanation": "Making `Task<T, E>` linear guarantees at compile time that every forked task is either joined (`std.tasks.Task.join`/`join_ok`) or explicitly cancelled (`std.tasks.Task.cancel`) on every control-flow path."
     },
     {
       "id": "q6-1-2",
@@ -292,13 +292,13 @@ PASS  shorter virtual sleep always wins race (0.2ms)
         { "id": "c", "label": "Compile error `worker_violation`: `work` cannot run inside `scope`." }
       ],
       "correctId": "b",
-      "explanation": "Even though `scope` joins children on exit, `t` itself is a linear `Task<T, E>` handle. Dropping it without calling `Task.join(move t)`, `Task.join_ok(move t)`, or `Task.cancel(move t)` fails with `linear_not_consumed`."
+      "explanation": "Even though `scope` joins children on exit, `t` itself is a linear `Task<T, E>` handle. Dropping it without calling `std.tasks.Task.join(move t)`, `std.tasks.Task.join_ok(move t)`, or `std.tasks.Task.cancel(move t)` fails with `linear_not_consumed`."
     },
     {
       "id": "q6-1-3",
       "kind": "trace",
       "prompt": "Under `blood test --engine vm`, what happens when this test runs?",
-      "code": "test \"deadline\" {\n    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {\n        let res = try with_timeout(std.time.Duration.from_secs(5)) {\n            std.tasks.sleep(std.time.Duration.from_secs(60))\n        }\n        assert res.is_err()\n        assert std.sys.Clock.now() == 5_000_000_000\n    }\n}",
+      "code": "test \"deadline\" {\n    provide { std.tasks.Tasks.Deterministic, std.tasks.SimClock } {\n        let res = try {\n            with_timeout(std.time.seconds(5)) {\n                std.tasks.sleep(std.time.seconds(60))?\n            }\n            \"finished\"\n        } catch {\n            std.tasks.Timeout { .. } => \"timed out\"\n            std.tasks.Cancelled { .. } => \"cancelled\"\n        }\n        assert res == \"timed out\"\n        assert std.sys.Clock.now() == 5_000_000_000\n    }\n}",
       "options": [
         { "id": "a", "label": "It blocks for 5 real seconds, then passes." },
         { "id": "b", "label": "Virtual time jumps to 5s, cancels the 60s sleep, and both assertions pass." },
@@ -315,16 +315,16 @@ PASS  shorter virtual sleep always wins race (0.2ms)
 {
   "id": "ch-6-1",
   "filename": "src/tasks.blood",
-  "prompt": "Consume the linear task handle `t` with `Task.join_ok(move t)` inside the `scope` block.",
+  "prompt": "Consume the linear task handle `t` with `std.tasks.Task.join_ok(move t)` inside the `scope` block.",
   "starterCode": "scope {\n    let t = fork { 21 * 2 }\n    // Return the joined result of t\n    0\n}",
-  "solutionCode": "scope {\n    let t = fork { 21 * 2 }\n    Task.join_ok(move t)\n}",
-  "note": "Because `t` is linear, passing `move t` to `Task.join_ok` both extracts the value and satisfies linearity.",
+  "solutionCode": "scope {\n    let t = fork { 21 * 2 }\n    std.tasks.Task.join_ok(move t)\n}",
+  "note": "Because `t` is linear, passing `move t` to `std.tasks.Task.join_ok` both extracts the value and satisfies linearity.",
   "passMessage": "The requested pattern matches. Test the full example locally.",
   "rules": [
     {
       "kind": "must_match",
       "pattern": "Task\\.join_ok\\s*\\(\\s*move\\s+t\\s*\\)",
-      "message": "Call `Task.join_ok(move t)` to join and consume `t`."
+      "message": "Call `std.tasks.Task.join_ok(move t)` to join and consume `t`."
     }
   ]
 }
