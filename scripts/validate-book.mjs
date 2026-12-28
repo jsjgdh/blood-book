@@ -60,6 +60,8 @@ function validateChapter(chapter, raw) {
       examples++;
       check(block.code?.trim() && !/live verification/i.test(block.statusLabel), 'invalid code listing');
       if (block.snippet) used.add(block.snippet);
+      else check(!/^func main\(/m.test(block.code ?? '') || block.compileError,
+        'inline listing with func main is neither compiled nor marked as broken; move it to a snippet');
     }
     if (block.type !== 'quiz') continue;
     for (const question of block.questions) {
@@ -96,5 +98,5 @@ if (problems.length) {
     chapters.length - exercises.length, 'core and', exercises.length, 'optional,',
     Object.keys(snippets).length, 'source files,', examples, 'code blocks,',
     quizIds.size, 'questions,', challengeIds.size, 'edit exercises,', glossary.length, 'glossary entries.');
-  console.log('Blood compiler verification is separate (npm run test:blood).');
+  console.log('Blood compiler verification is separate (npm run test:blood, npm run test:commands).');
 }
