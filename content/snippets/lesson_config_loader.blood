@@ -1,0 +1,56 @@
+namespace lesson_config_loader
+
+@derive(Eq)
+pub enum Key { Port, Workers }
+
+pub enum LoadError {
+    Missing(Key),
+    NotNumber(Key),
+}
+
+pub struct Settings {
+    port: u64,
+    workers: u64,
+}
+
+priv fn required(raw: Option<str>, move key: Key) -> str fails { LoadError } {
+    match raw {
+        .Some(value) => value.clone(),
+        .None => fail LoadError.Missing(move key),
+    }
+}
+
+priv fn number(raw: Option<str>, move key: Key) -> u64 fails { LoadError } {
+    let text = required(raw, move key.clone())?
+    std.num.parse_u64(text) ?? (fail LoadError.NotNumber(move key))
+}
+
+pub fn key_of(error: LoadError) -> Key {
+    match error {
+        .Missing(key) => key,
+        .NotNumber(key) => key,
+    }
+}
+
+pub fn load(port: Option<str>, workers: Option<str>) -> Settings fails { LoadError } {
+    Settings {
+        port: number(port, move .Port)?,
+        workers: number(workers, move .Workers)?,
+    }
+}
+
+test "defaults hide which key" {
+    let settings = load(.None, .Some("4")) ?? Settings { port: 0, workers: 0 }
+    assert settings.port == 0
+}
+
+test "names the failing key" {
+    assert key_of(LoadError.Missing(.Port)) == Key.Port
+    assert key_of(LoadError.NotNumber(.Workers)) == Key.Workers
+}
+
+test "loads both" {
+    let settings = load(.Some("8080"), .Some("4")) ?? Settings { port: 0, workers: 0 }
+    assert settings.port == 8080
+    assert settings.workers == 4
+}
