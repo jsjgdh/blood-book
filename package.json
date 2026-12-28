@@ -16,7 +16,8 @@
     "test:browser": "node scripts/browser.mjs",
     "bridge": "node scripts/bridge.mjs --trusted-local",
     "check:full": "npm run check && npm run test:browser && npm run test:commands && npm run test:broken && npm run test:blood",
-    "test:broken": "node scripts/test-broken.mjs"
+    "test:broken": "node scripts/test-broken.mjs",
+    "table:diagnostics": "node scripts/diagnostics-table.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",

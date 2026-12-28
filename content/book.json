@@ -889,6 +889,19 @@
           "prerequisite": "release-project"
         }
       ]
+    },
+    {
+      "number": "16",
+      "title": "Reference",
+      "chapters": [
+        {
+          "id": "reference",
+          "section": "16.1",
+          "file": "reference-tables.md",
+          "label": "Keywords, operators, derives and diagnostics",
+          "prerequisite": "release"
+        }
+      ]
     }
   ],
   "practice": [
