@@ -1,38 +1,3 @@
-:root {
-  --header-h:62px;
-  --sidebar-w:clamp(254px,21vw,306px);
-  --rail-w:244px;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --serif: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sidebar: #101114;
-  --ink-muted:#a1a1aa;
-  --ink-faint:#71717a;
-  --bg-canvas:#0b0c0e;
-  --bg-surface:#111216;
-  --bg-elevated:#17181d;
-  --accent:#e11d48;
-  --accent-bright:#fb7185;
-  --accent-dim:rgba(225, 29, 72, 0.14);
-}
-html[data-theme='light'] {
-  --bg-canvas:#fffefa;
-  --bg-surface:#fffefa;
-  --bg-code:#f7f6f1;
-  --bg-elevated:#f3f1eb;
-  --sidebar:#f8f7f2;
-  --ink-primary:#222221;
-  --ink-secondary:#464642;
-  --ink-muted:#686861;
-  --ink-faint:#777770;
-  --accent:#b72a22;
-  --accent-bright:#aa251e;
-  --accent-dim:#faeae5;
-  --border-hairline:#e6e3da;
-  --border-subtle:#dbd8cf;
-  --ok:#117447;
-  --info:#086790;
-}
 html {scroll-behavior:auto}
 body {background:var(--bg-canvas)}
 a {color:var(--accent-bright);text-underline-offset:3px}

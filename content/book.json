@@ -218,7 +218,7 @@
           "id": "guessing-game",
           "section": "3.13",
           "file": "01-03-guessing-game.md",
-          "label": "Project: Guess the number",
+          "label": "Project: guess the number",
           "prerequisite": "project-converter"
         }
       ]
@@ -356,7 +356,7 @@
           "id": "word-count",
           "section": "5.10",
           "file": "word-count.md",
-          "label": "Project: Count trail names",
+          "label": "Project: count trail names",
           "prerequisite": "complexity"
         }
       ]
@@ -500,7 +500,7 @@
           "id": "config",
           "section": "8.4",
           "file": "config.md",
-          "label": "Project: Reading settings",
+          "label": "Project: reading settings",
           "prerequisite": "memfs"
         },
         {
@@ -615,7 +615,7 @@
         {
           "id": "test-design",
           "file": "lesson-test-design.md",
-          "label": "Testing behaviour rather than implementation",
+          "label": "Testing behavior rather than implementation",
           "section": "11.1",
           "prerequisite": "json"
         },
@@ -796,7 +796,7 @@
     },
     {
       "number": "14",
-      "title": "Batteries included: Data & Web",
+      "title": "Batteries included: data and web",
       "chapters": [
         {
           "id": "metaprogramming-derive",
@@ -864,7 +864,7 @@
           "id": "capstone-bloodgrep",
           "section": "15.4",
           "file": "07-03-capstone-bloodgrep.md",
-          "label": "Project: Build bloodgrep",
+          "label": "Project: build bloodgrep",
           "prerequisite": "project-search"
         },
         {

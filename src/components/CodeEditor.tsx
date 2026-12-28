@@ -12,6 +12,7 @@ interface CodeEditorProps {
   minRows?: number;
   maxRows?: number;
   showLiveLint?: boolean;
+  embedded?: boolean;
 }
 
 export const CodeEditor: React.FC<CodeEditorProps> = ({
@@ -24,6 +25,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   minRows = 4,
   maxRows = 18,
   showLiveLint = true,
+  embedded = false,
 }) => {
   const lines = value.split('\n');
   const rows = Math.min(maxRows, Math.max(minRows, lines.length + 1));
@@ -104,33 +106,35 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   const displayLineCount = Math.max(lines.length, minRows);
 
   return (
-    <div className={`bb-editor-shell ${readOnly ? 'is-readonly' : ''}`}>
-      <div className="bb-editor-chrome">
-        <div className="bb-editor-chrome-left">
-          <span className="bb-editor-file-dot" aria-hidden="true" />
-          <span className="bb-editor-filename">{filename ?? 'draft.blood'}</span>
-          {readOnly && <span className="bb-editor-ro-pill">read-only</span>}
-        </div>
-        <div className="bb-editor-chrome-right">
-          {showLiveLint && (
-            <span
-              className={`bb-editor-status ${
-                errorCount > 0 ? 'is-error' : warnCount > 0 ? 'is-warn' : 'is-ok'
-              }`}
-            >
-              <i aria-hidden="true" />
-              {errorCount > 0
-                ? `${errorCount} error${errorCount === 1 ? '' : 's'}`
-                : warnCount > 0
-                  ? `${warnCount} warn`
-                  : 'lint ok'}
+    <div className={`bb-editor-shell ${readOnly ? 'is-readonly' : ''}${embedded ? ' is-embedded' : ''}`}>
+      {!embedded && (
+        <div className="bb-editor-chrome">
+          <div className="bb-editor-chrome-left">
+            <span className="bb-editor-file-dot" aria-hidden="true" />
+            <span className="bb-editor-filename">{filename ?? 'draft.blood'}</span>
+            {readOnly && <span className="bb-editor-ro-pill">read-only</span>}
+          </div>
+          <div className="bb-editor-chrome-right">
+            {showLiveLint && (
+              <span
+                className={`bb-editor-status ${
+                  errorCount > 0 ? 'is-error' : warnCount > 0 ? 'is-warn' : 'is-ok'
+                }`}
+              >
+                <i aria-hidden="true" />
+                {errorCount > 0
+                  ? `${errorCount} error${errorCount === 1 ? '' : 's'}`
+                  : warnCount > 0
+                    ? `${warnCount} warn`
+                    : 'lint ok'}
+              </span>
+            )}
+            <span className="bb-editor-cursor">
+              Ln {cursor.line}, Col {cursor.col}
             </span>
-          )}
-          <span className="bb-editor-cursor">
-            Ln {cursor.line}, Col {cursor.col}
-          </span>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="bb-editor-frame">
         <div ref={gutterRef} className="bb-editor-gutter" aria-hidden="true">

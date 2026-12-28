@@ -53,7 +53,20 @@ try {
   await visible('#exercise .bb-rail-label');
   assert.equal(await editor.inputValue(),'assert beds == 7');
   assert.equal(await page.locator('#chapter-notes').inputValue(),'Read equality twice');
-  await click('a[href="#playground/welcome.blood"]');
+  // Inline Playground inside CodeBlock: stays on chapter page, edits inline, runs in WebAssembly
+  await click('.bb-playground-toggle');
+  await visible('.bb-code-card.is-editing textarea');
+  assert.match(page.url(), /#ch\/welcome/);
+  await click('.bb-code-card.is-editing .is-run');
+  await page.waitForFunction(()=>document.querySelector('.bb-inline-output')?.textContent?.includes('PASS  beds for tonight'));
+  await page.waitForFunction(()=>document.querySelector('.bb-inline-output')?.textContent?.includes('wasm ·'));
+  await page.locator('.bb-code-card.is-editing textarea').fill('namespace arrival\n\ntest "beds for tonight" {\n    let guests: u64 = 4\n    let arrivals: u64 = 2\n    let beds = guests + arrivals\n    assert beds == 5\n}\n');
+  await page.locator('.bb-code-card.is-editing textarea').press('Control+Enter');
+  await page.waitForFunction(()=>document.querySelector('.bb-inline-output')?.textContent?.includes('FAIL  beds for tonight'));
+  await click('.bb-code-card.is-editing button:has-text("Reset")');
+  await click('.bb-code-card.is-editing .bb-playground-toggle');
+
+  await navigate('playground/welcome.blood');
   await visible('.playground textarea');
   assert.match(await page.locator('.playground textarea').inputValue(),/guests/);
   await click('.playground .bb-btn-primary');

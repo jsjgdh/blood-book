@@ -8,6 +8,7 @@ import { CodeEditor } from '../src/components/CodeEditor';
 import { TerminalOutput } from '../src/components/TerminalOutput';
 import { StatusBar } from '../src/components/StatusBar';
 import { TerminalDrawer } from '../src/components/TerminalDrawer';
+import { RichText, stripInlineMarkdown } from '../src/components/RichText';
 import type { DeriveExplorerBlock, MemoryDiagramBlock, StateMachineBlock } from '../src/types/book';
 
 const sampleStateMachine: StateMachineBlock = {
@@ -186,5 +187,15 @@ describe('Interactive reader components', () => {
     expect(html).toContain('marker-end="url(#arrow-active-');
     expect(html).toContain('marker-end="url(#arrow-faded-');
     expect(html).toContain('bb-aqua-emblem is-error');
+  });
+
+  it('renders inline markdown inside links and strips markdown cleanly for titles', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(RichText, { text: 'See [`provide`](#ch/services-provide) or [Blood](https://blood-lang.org).' })
+    );
+    expect(html).toContain('<a href="#ch/services-provide"><code class="bb-inline-code">provide</code></a>');
+    expect(html).toContain('target="_blank"');
+    expect(html).toContain('rel="noopener noreferrer"');
+    expect(stripInlineMarkdown('Linear Types, Arenas & `defer`')).toBe('Linear Types, Arenas & defer');
   });
 });

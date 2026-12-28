@@ -105,7 +105,7 @@ Each row comes from a listing in this book, so the message is the one the compil
 | `invalid_repr` | @repr(transparent) needs exactly one field that is not (), found 2 (listing.blood) |
 | `let_else_falls_through` | a let .. else block must diverge: end it in fail, return, break or continue (bad_let_else.first_or_zero) |
 | `linear_not_consumed` | linear value sink must be consumed before scope exit; a linear value must be consumed exactly once: pass it on to the function that consumes it (cl... |
-| `live_view` | cannot mutate or move items while view first borrows it (borrowed at expr 5) — finish using first first or .clone() it |
+| `live_view` | cannot mutate or move items while view `first` borrows it (borrowed at expr 5) — finish using `first` first or `.clone()` it |
 | `loop_arity_mismatch` | continue passes a different number of values than the loop holds: pass every loop value in order, as in loop (n: u64 = 0) { .. continue(n + 1) } (l... |
 | `missing_struct_field` | price (bad_missing_field.broken) |
 | `move_from_index` | an element, or a part of one, can't be moved out of a list. Copy it (v[i].clone()). In a list you can change, std.mem.replace(mut v[i], other) take... |

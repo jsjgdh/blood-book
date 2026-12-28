@@ -369,7 +369,7 @@ export function Cover() {
         </div>
 
         <h1 className="bb-hero-headline">
-          Learn a <mark className="bb-hl-badge">STUPIDLY FAST</mark> language from first principles.{' '}
+          Learn a <mark className="bb-hl-badge">FAST</mark> systems language from first principles.{' '}
           <mark className="bb-hl-badge">MEMORY-SAFE</mark> with{' '}
           <mark className="bb-hl-badge">TYPED EFFECTS</mark> and{' '}
           <mark className="bb-hl-badge">BUILT-IN VERIFICATION</mark>.
@@ -435,7 +435,10 @@ export function Cover() {
           <div className="bb-kpi-card">
             <div className="bb-kpi-label"><i className="is-ok" aria-hidden="true" /> Memory &amp; Effects</div>
             <div className="bb-kpi-value">0 <small>GC pauses</small></div>
-            <div className="bb-kpi-sub">Origin-inferred views · `provide` &amp; `MemFs`</div>
+            <div className="bb-kpi-sub">
+              Origin-inferred views · <code className="bb-inline-code">provide</code> &amp;{' '}
+              <code className="bb-inline-code">MemFs</code>
+            </div>
           </div>
           <div className="bb-kpi-card">
             <div className="bb-kpi-label"><i className="is-info" aria-hidden="true" /> Your Progress</div>

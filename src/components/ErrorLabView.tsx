@@ -128,6 +128,7 @@ export const ErrorLabView: React.FC<{
         </div>
         <input
           type="text"
+          aria-label="Filter compiler errors"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Filter by error code (e.g. live_view, linear_not_consumed)..."
@@ -137,12 +138,27 @@ export const ErrorLabView: React.FC<{
             borderRadius: '6px',
             border: '1px solid var(--border-subtle)',
             background: 'var(--bg-surface)',
+            color: 'var(--ink-primary)',
             fontSize: '13px',
           }}
         />
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginTop: '20px' }}>
+        {filtered.length === 0 && (
+          <div className="bb-card" style={{ padding: '18px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <span style={{ color: 'var(--ink-secondary)', fontSize: '13.5px' }}>
+              No diagnostics match “{query}”{cat !== 'All' ? ` in ${cat}` : ''}.
+            </span>
+            <button
+              type="button"
+              className="bb-btn"
+              onClick={() => { setQuery(''); setCat('All'); }}
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
         {filtered.map((d) => (
           <article key={d.code} className="bb-card" style={{ padding: '18px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
@@ -172,23 +188,28 @@ export const ErrorLabView: React.FC<{
                 </div>
               ))}
             </pre>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%,240px), 1fr))', gap: '12px', fontSize: '13px', color: 'var(--ink-secondary)' }}>
-              <div>
-                <strong style={{ color: 'var(--ink-primary)' }}>Why refused: </strong>
-                <RichText text={d.why} />
+            <details className="bb-challenge-note" style={{ marginTop: 0 }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 600, color: 'var(--ink-primary)' }}>
+                Reveal explanation and fix
+              </summary>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%,240px), 1fr))', gap: '12px', fontSize: '13px', color: 'var(--ink-secondary)', marginTop: '10px' }}>
+                <div>
+                  <strong style={{ color: 'var(--ink-primary)' }}>Why refused: </strong>
+                  <RichText text={d.why} />
+                </div>
+                <div>
+                  <strong style={{ color: 'var(--ok)' }}>How to fix: </strong>
+                  <RichText text={d.fix} />
+                </div>
               </div>
-              <div>
-                <strong style={{ color: 'var(--ok)' }}>How to fix: </strong>
-                <RichText text={d.fix} />
-              </div>
-            </div>
+            </details>
             <button
               type="button"
               className="bb-btn"
               style={{ marginTop: '12px' }}
               onClick={() => onSelectChapter(d.chapterId)}
             >
-              Read full chapter
+              Read full lesson
             </button>
           </article>
         ))}

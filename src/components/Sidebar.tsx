@@ -89,10 +89,10 @@ export function Sidebar({page,done,open,full,setFull,home,close}:{
   const sequence=full?chapters:core;
   const finished=sequence.filter(c=>done.includes(c.id)).length;
   return <>
-    {open && <button className="shade" onClick={close} aria-label="Close menu"/>}
+    {open && <button type="button" className="shade" onClick={close} aria-label="Close menu"/>}
     <aside className={'contents'+(open?' open':'')} aria-label="Table of contents">
-      <div className="mobile-tools"><a href="#home">Overview</a><a href="#glossary">Glossary</a></div>
-      <div className="side-title">Contents<button onClick={()=>setFull(!full)} aria-pressed={full} title="Toggle practice lessons">{full?'All lessons':'Core path'} ⇄</button></div>
+      <div className="mobile-tools"><a href="#home">Overview</a><a href="#playground">Playground</a><a href="#errors">Error Lab</a><a href="#glossary">Glossary</a></div>
+      <div className="side-title">Contents<button type="button" onClick={()=>setFull(!full)} aria-pressed={full} title="Toggle practice lessons">{full?'All lessons':'Core path'} ⇄</button></div>
       <div ref={scroller} className="sidelist" onClick={e=>{if((e.target as HTMLElement).closest('a'))close()}}>
         <a className="overview" aria-current={home?'page':undefined} href="#home">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></svg>Overview
@@ -102,7 +102,7 @@ export function Sidebar({page,done,open,full,setFull,home,close}:{
           const list=group.chapters.filter(c=>sequence.includes(c) || c===page);
           if(!list.length)return null;
           return <section key={id}>
-            <button className="group" aria-expanded={!folded[id]} onClick={()=>set({...folded,[id]:!folded[id]})}>
+            <button type="button" className="group" aria-expanded={!folded[id]} onClick={()=>set({...folded,[id]:!folded[id]})}>
               <span>{Number(id)}.</span>{group.partTitle}
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m4 6 4 4 4-4"/></svg>
             </button>
@@ -130,9 +130,17 @@ export function Sidebar({page,done,open,full,setFull,home,close}:{
           </section>;
         })}
         <section className="bb-side-appendix">
-          <div className="bb-side-appendix-label">Appendix</div>
+          <div className="bb-side-appendix-label">Tools &amp; Reference</div>
+          <a className="bb-side-topic" href="#playground">
+            <span>P.</span>
+            <div>Playground</div>
+          </a>
+          <a className="bb-side-topic" href="#errors">
+            <span>E.</span>
+            <div>Error Lab</div>
+          </a>
           <a className="bb-side-topic" href="#glossary">
-            <span>A.</span>
+            <span>G.</span>
             <div>Glossary</div>
           </a>
         </section>

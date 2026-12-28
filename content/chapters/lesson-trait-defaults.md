@@ -1,6 +1,6 @@
 ---
 title: Trait methods and default bodies
-subtitle: Write the shared behaviour once in the trait, and let each type add only what is different.
+subtitle: Write the shared behavior once in the trait, and let each type add only what is different.
 readTime: 12 MIN READ
 ---
 

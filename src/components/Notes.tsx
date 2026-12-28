@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import type {Chapter} from '../types/book';
 import {readSaved,save} from '../lib/reader';
+import {stripInlineMarkdown} from './RichText';
 
 export function Notes({chapter}:{chapter:Chapter}) {
   const key='blood-note:'+chapter.id;
@@ -9,7 +10,8 @@ export function Notes({chapter}:{chapter:Chapter}) {
   const [read,setRead]=useState(()=>readSaved(readKey)==='1');
 
   function exportNote(){
-    const file=new Blob(['# '+chapter.title+'\n\n'+note],{type:'text/markdown'});
+    if(!note.trim()) return;
+    const file=new Blob(['# '+stripInlineMarkdown(chapter.title)+'\n\n'+note],{type:'text/markdown'});
     const link=document.createElement('a');
     link.href=URL.createObjectURL(file);
     link.download=chapter.id+'-notes.md';
@@ -22,12 +24,12 @@ export function Notes({chapter}:{chapter:Chapter}) {
     <textarea id="chapter-notes" className="bb-challenge-editor" value={note}
       onChange={e=>{setNote(e.target.value);save(key,e.target.value)}}/>
     <div className="bb-challenge-actions">
-      <button className="bb-btn" aria-pressed={read} onClick={()=>{
+      <button type="button" className="bb-btn" aria-pressed={read} onClick={()=>{
         save(readKey,read?'0':'1');
         setRead(!read);
         window.dispatchEvent(new Event('book-read'));
-      }}>{read?'Marked as read':'Mark chapter as read'}</button>
-      <button className="bb-btn" onClick={exportNote}>Export notes</button>
+      }}>{read?'Marked as read':'Mark lesson as read'}</button>
+      <button type="button" className="bb-btn" disabled={!note.trim()} onClick={exportNote}>Export notes</button>
     </div>
   </section>;
 }

@@ -78,7 +78,7 @@ export const DeriveExplorerWidget: React.FC<{ block: DeriveExplorerBlock }> = ({
 
         <div className="bb-derive-pane is-output">
           <div className="bb-derive-pane-head">
-            <span>{tab.generatedLabel}</span>
+            <span><RichText text={tab.generatedLabel} /></span>
             <span className="bb-derive-tag">compile-time</span>
           </div>
           <pre className="bb-derive-out">{activeOutput}</pre>

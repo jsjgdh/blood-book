@@ -12,7 +12,7 @@ export function RoadmapView(){
       <p>A checkmark records a matching practice edit. Quizzes explain decisions independently. Diagrams, diagnostic examples and timelines illustrate a concept. Browser lint looks for common patterns and cannot prove a program correct.</p>
       <p>Run <code>blood check</code> for package checks and <code>blood test</code> for tests. The optional local playground connection only checks trusted code. See <a href="#ch/installation">installation</a> to get started.</p>
       <h2 className="bb-h2">What comes next</h2>
-      <p>Future work includes compiler-generated traces, testing more examples against new releases and in-browser execution. The current <a href="#playground">playground</a> keeps editing separate from execution.</p>
+      <p>Future work includes compiler-generated traces, testing more examples against new releases, and expanding WebAssembly support for host-effect snippets. You can run standard-library examples right now in the <a href="#playground">playground</a> or explore diagnostics in the <a href="#errors">error lab</a>.</p>
     </div>
   </main>
 }

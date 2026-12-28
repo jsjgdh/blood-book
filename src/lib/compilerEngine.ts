@@ -1,5 +1,6 @@
 import { analyzeBloodSource } from '../core/diagnostics.ts';
-export type CompilerEngineId = 'browser-static' | 'local-bridge' | 'wasm-planned';
+import { runBloodWasm } from '../core/wasmRunner.ts';
+export type CompilerEngineId = 'wasm' | 'browser-static' | 'local-bridge';
 
 export interface CompilerDiagnostic {
   severity: 'error' | 'warning' | 'info' | 'ok';
@@ -13,9 +14,10 @@ export interface CompilerResult {
   engine: CompilerEngineId;
   durationMs: number;
   passed: boolean;
-  verification: 'lint' | 'compiler' | 'unavailable';
+  verification: 'wasm' | 'lint' | 'compiler' | 'unavailable';
   diagnostics: CompilerDiagnostic[];
   stdout?: string;
+  wasmBytes?: number;
 }
 
 export interface BloodCompilerBackend {
@@ -100,26 +102,81 @@ export const compilerBackends: Record<CompilerEngineId, BloodCompilerBackend> = 
       }
     },
   },
-  'wasm-planned': {
-    id: 'wasm-planned',
-    label: 'Blood WebAssembly Sandbox (Roadmap)',
-    status: 'roadmap',
-    description: 'Planned in-browser `blood` compiler + VM execution via wasm32 with real `blood test --engine vm`.',
-    async check(_code: string): Promise<CompilerResult> {
-
+  wasm: {
+    id: 'wasm',
+    label: 'WebAssembly (in-browser)',
+    status: 'ready',
+    description: 'Compiles Blood code to WebAssembly bytecode and executes tests and output in-browser.',
+    async check(code: string): Promise<CompilerResult> {
+      const res = await runBloodWasm(code);
+      const totalMs = Math.max(1, Math.round(res.compileMs + res.runMs));
+      if (!res.supported) {
+        const staticDiags = runStaticBloodCheck(code);
+        const passed = staticDiags.every((d) => d.severity !== 'error');
+        return {
+          engine: 'wasm',
+          durationMs: totalMs,
+          passed,
+          verification: 'lint',
+          diagnostics: [
+            {
+              severity: 'warning',
+              code: 'wasm_fallback_lint',
+              message: `Wasm sandbox skipped (${res.unsupportedReason}). Ran offline static check instead.`,
+            },
+            ...staticDiags,
+          ],
+        };
+      }
+      if (!res.compiled) {
+        return {
+          engine: 'wasm',
+          durationMs: totalMs,
+          passed: false,
+          verification: 'wasm',
+          diagnostics: res.diagnostics,
+        };
+      }
+      const outLines: string[] = [];
+      for (const s of res.stdout) outLines.push(s);
+      for (const s of res.stderr) outLines.push(`stderr: ${s}`);
+      for (const t of res.tests) {
+        outLines.push(t.passed ? `PASS  ${t.name}` : `FAIL  ${t.name} — ${t.error}`);
+      }
+      if (outLines.length === 0) {
+        outLines.push(`wasm ok · ${res.wasmBytes} B · ${res.runMs} ms`);
+      }
+      const diagnostics: CompilerDiagnostic[] = res.passed
+        ? [
+            {
+              severity: 'ok',
+              code: 'wasm_ok',
+              message: `Executed in WebAssembly (${res.wasmBytes} B, ${res.runMs} ms).`,
+            },
+          ]
+        : [
+            ...res.tests
+              .filter((t) => !t.passed)
+              .map((t) => ({
+                severity: 'error' as const,
+                code: 'wasm_assert_failed',
+                line: t.line,
+                message: `${t.name}: ${t.error}`,
+              })),
+            ...res.stderr.map((msg) => ({
+              severity: 'error' as const,
+              code: 'wasm_trap',
+              message: msg,
+            })),
+          ];
       return {
-        engine: 'wasm-planned',
-        durationMs: 1,
-        passed: false,
-          verification: 'unavailable',
-        diagnostics: [
-          {
-            severity: 'warning',
-            code: 'wasm_roadmap',
-            message:
-              'Blood Wasm compiler is on the Phase 3 roadmap. No compilation was performed.',
-          },
-        ],
+        engine: 'wasm',
+        durationMs: totalMs,
+        passed: res.passed,
+        verification: 'wasm',
+        diagnostics,
+        stdout: outLines.join('\n'),
+        wasmBytes: res.wasmBytes,
       };
     },
   },

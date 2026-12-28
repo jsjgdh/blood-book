@@ -6,7 +6,7 @@ The current edition targets Blood 0.0.25. A successful reader build establishes 
 
 | Item | Count |
 | --- | --- |
-| Lessons | 115 across 16 parts (59 core, 56 optional) |
+| Lessons | 115 across 16 chapters (59 core, 56 optional) |
 | Standalone examples | 102, all passing `blood check` on 0.0.25 |
 | Broken listings | 126, all refused by 0.0.25 with the named code |
 | Commands in terminal listings | 110, all present in 0.0.25 |
@@ -16,7 +16,7 @@ The current edition targets Blood 0.0.25. A successful reader build establishes 
 | Glossary entries | 103 |
 | Reference appendix | One chapter: keywords, operators, derives, layout, std, diagnostics |
 
-The 92 standalone examples now pass the pinned compiler, including tests for the examples that use the file system, `sql`, `http`, `abi` and `ui`. The suite runs host-effect examples natively, because the VM refuses host effects.
+The 102 standalone examples now pass the pinned compiler, including tests for the examples that use the file system, `sql`, `http`, `abi` and `ui`. The suite runs host-effect examples natively, because the VM refuses host effects.
 
 Verification now covers three more shapes:
 
@@ -30,7 +30,7 @@ What is still not verified:
 - Only the examples are checked, not the chapter instructions that tell a reader what to type.
 - No reader has been observed following the core path alone.
 
-The content is uneven. Part 14 has three lessons and part 15 has seven. There are no appendices. Parts 7, 9 and 12 were filled out in this edition.
+The content is uneven across chapters: Chapter 14 has five lessons and Chapter 15 has seven, while Chapters 7, 9, and 12 were filled out in this edition.
 
 ## Plan to reach Rust Book parity
 
@@ -87,7 +87,7 @@ Small, after the content work:
 - One code panel per listing with tabs for `main`, `test`, failing variant and output.
 - Previous and next arrows at the page edges, not only below the lesson.
 
-The reference screenshot shows these patterns. Keep the existing type, colour and spacing system; change the structure, not the identity.
+The reference screenshot shows these patterns. Keep the existing type, color and spacing system; change the structure, not the identity.
 
 ## 1. Verify the examples against Blood
 

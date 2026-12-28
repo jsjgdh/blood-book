@@ -24,6 +24,16 @@ import { PlaygroundView } from './components/PlaygroundView';
 import { ErrorLabView } from './components/ErrorLabView';
 import { GlossaryView, IndexView } from './components/IndexAndGlossaryViews';
 import { RoadmapView } from './components/RoadmapView';
+import { stripInlineMarkdown } from './components/RichText';
+
+const VIEW_TITLES: Record<string, string> = {
+  glossary: 'Glossary',
+  playground: 'Playground',
+  errors: 'Error Lab',
+  terminal: 'Terminal',
+  index: 'Book Index',
+  roadmap: 'About this edition',
+};
 
 const jump = (id: string) => {
   location.hash = 'ch/' + id;
@@ -58,7 +68,8 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = (page?.label ?? (mode === 'home' ? '' : mode)) + (mode === 'home' ? '' : ' · ') + 'The Blood Book';
+    const viewTitle = page ? stripInlineMarkdown(page.label) : (VIEW_TITLES[mode] ?? '');
+    document.title = (viewTitle ? viewTitle + ' · ' : '') + 'The Blood Book';
     if (page) safeSet(getBrowserStorage(), STORAGE_KEYS.lastChapter, page.id);
     const target = anchor
       ? document.getElementById(anchor)

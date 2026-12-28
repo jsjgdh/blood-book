@@ -60,8 +60,8 @@ function validateChapter(chapter, raw) {
       examples++;
       check(block.code?.trim() && !/live verification/i.test(block.statusLabel), 'invalid code listing');
       if (block.snippet) used.add(block.snippet);
-      else check(!/^func main\(/m.test(block.code ?? '') || block.compileError,
-        'inline listing with func main is neither compiled nor marked as broken; move it to a snippet');
+      else check(!/^fn main\(/m.test(block.code ?? '') || block.compileError,
+        'inline listing with fn main is neither compiled nor marked as broken; move it to a snippet');
     }
     if (block.type !== 'quiz') continue;
     for (const question of block.questions) {
@@ -94,7 +94,7 @@ if (problems.length) {
   console.error(problems.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('Content OK:', chapters.length, 'lessons across', manifest.parts.length, 'parts,',
+  console.log('Content OK:', chapters.length, 'lessons across', manifest.parts.length, 'chapters,',
     chapters.length - exercises.length, 'core and', exercises.length, 'optional,',
     Object.keys(snippets).length, 'source files,', examples, 'code blocks,',
     quizIds.size, 'questions,', challengeIds.size, 'edit exercises,', glossary.length, 'glossary entries.');

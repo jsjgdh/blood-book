@@ -14,7 +14,7 @@ import { StateMachineWidget } from './StateMachineWidget';
 import { DeriveExplorerWidget } from './DeriveExplorerWidget';
 import { QuizBlock } from './QuizBlock';
 import { StudyChallengeCard } from './RightRail';
-import { RichText } from './RichText';
+import { RichText, stripInlineMarkdown } from './RichText';
 
 interface Props {
   chapter: Chapter;
@@ -130,11 +130,7 @@ const renderBlock = (
                 <tr key={rIdx}>
                   {row.map((cell, cIdx) => (
                     <td key={cIdx}>
-                      {cIdx === 0 && !cell.includes('`') ? (
-                        <code className="bb-inline-code">{cell}</code>
-                      ) : (
-                        <RichText text={cell} />
-                      )}
+                      <RichText text={cell} />
                     </td>
                   ))}
                 </tr>
@@ -166,8 +162,8 @@ export const ChapterView: React.FC<Props> = ({
         <button
           type="button"
           className="bb-edge-nav is-prev"
-          aria-label={`Previous: ${prevChapter.title}`}
-          title={`Previous: ${prevChapter.title}`}
+          aria-label={`Previous: ${stripInlineMarkdown(prevChapter.title)}`}
+          title={`Previous: ${stripInlineMarkdown(prevChapter.title)}`}
           onClick={() => onSelectChapter(prevChapter.id)}
         >
           ‹
@@ -177,8 +173,8 @@ export const ChapterView: React.FC<Props> = ({
         <button
           type="button"
           className="bb-edge-nav is-next"
-          aria-label={`Next: ${nextChapter.title}`}
-          title={`Next: ${nextChapter.title}`}
+          aria-label={`Next: ${stripInlineMarkdown(nextChapter.title)}`}
+          title={`Next: ${stripInlineMarkdown(nextChapter.title)}`}
           onClick={() => onSelectChapter(nextChapter.id)}
         >
           ›
@@ -187,7 +183,7 @@ export const ChapterView: React.FC<Props> = ({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '12px' }}>
         <div className="bb-chapter-eyebrow" style={{ marginBottom: 0 }}>
           <span>
-            CHAPTER {chapter.sectionNumber} · {chapter.partTitle.toUpperCase()}
+            LESSON {chapter.sectionNumber} · {chapter.partTitle.toUpperCase()}
           </span>
           <span>·</span>
           <span>{chapter.readTime}</span>
@@ -247,37 +243,37 @@ export const ChapterView: React.FC<Props> = ({
         }}
       >
         <span>Source: {chapter.sourceFile}</span>
-        <span>← → chapters · Ctrl K search · Ctrl Enter check</span>
+        <span>← → lessons · Ctrl K search · Ctrl Enter check</span>
       </div>
 
-      {labs.length>0 && <section className="related"><h2 className="bb-h3">Practice this topic</h2>{labs.map(lab=><a href={"#ch/"+lab.id} key={lab.id}>{lab.label} →</a>)}</section>}
+      {labs.length>0 && <section className="related"><h2 className="bb-h3">Practice this topic</h2>{labs.map(lab=><a href={"#ch/"+lab.id} key={lab.id}><RichText text={lab.label} /> →</a>)}</section>}
       <Notes chapter={chapter}/>
       <nav className="bb-chapter-footer" style={{ marginTop: '18px' }} aria-label="Chapter pagination">
         {prevChapter ? (
-          <button
-            type="button"
+          <a
+            href={'#ch/' + prevChapter.id}
             className="bb-pager-btn"
-            onClick={() => onSelectChapter(prevChapter.id)}
+            style={{ textDecoration: 'none' }}
           >
             <span className="bb-pager-dir">Previous · {prevChapter.sectionNumber}</span>
             <span className="bb-pager-title">
               <RichText text={prevChapter.title} />
             </span>
-          </button>
+          </a>
         ) : (
           <div />
         )}
         {nextChapter ? (
-          <button
-            type="button"
+          <a
+            href={'#ch/' + nextChapter.id}
             className="bb-pager-btn next"
-            onClick={() => onSelectChapter(nextChapter.id)}
+            style={{ textDecoration: 'none' }}
           >
             <span className="bb-pager-dir">Next · {nextChapter.sectionNumber}</span>
             <span className="bb-pager-title">
               <RichText text={nextChapter.title} />
             </span>
-          </button>
+          </a>
         ) : (
           <div />
         )}

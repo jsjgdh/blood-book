@@ -73,7 +73,7 @@ pub fn book(mut room: Room, count: u64) -> bool {
 }
 ```
 
-Look at the public surface: `create`, `available`, and `book` have the **exact same signatures and observable behaviour**. Every existing test passes untouched. If a test had to change after a representation refactor, that is a clue that either the test reached into private internals or your policy quietly changed.
+Look at the public surface: `create`, `available`, and `book` have the **exact same signatures and observable behavior**. Every existing test passes untouched. If a test had to change after a representation refactor, that is a clue that either the test reached into private internals or your policy quietly changed.
 
 ## Evolving from `bool` to typed failures {#typed-failures}
 

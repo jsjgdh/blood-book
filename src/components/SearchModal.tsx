@@ -27,11 +27,23 @@ export function SearchModal({close}:{close:()=>void}) {
           if(e.key==='Enter' && results[0]){location.hash=results[0].href;close()}
           if(e.key==='ArrowDown')ref.current?.querySelector('a')?.focus();
         }}/>
-      <button className="bb-btn" onClick={close}>Esc</button>
+      <button type="button" className="bb-btn" onClick={close}>Esc</button>
     </div>
-    <div className="bb-search-results">{!results.length&&<p>No matches. Try “borrow” or “MemFs”.</p>}
+    <div
+      className="bb-search-results"
+      onKeyDown={(e) => {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        const links = Array.from(e.currentTarget.querySelectorAll<HTMLAnchorElement>('a.bb-search-item'));
+        const idx = links.indexOf(document.activeElement as HTMLAnchorElement);
+        if (idx === -1) return;
+        e.preventDefault();
+        if (e.key === 'ArrowDown') links[Math.min(links.length - 1, idx + 1)]?.focus();
+        else if (idx === 0) ref.current?.querySelector<HTMLInputElement>('.bb-search-input')?.focus();
+        else links[idx - 1]?.focus();
+      }}
+    >{!results.length&&<p>No matches. Try “borrow” or “MemFs”.</p>}
       {results.slice(0,25).map(r=><a className="bb-search-item" key={r.href+r.label} href={r.href} onClick={close}>
-        <div><strong><RichText text={r.label}/></strong><small>{r.description}</small></div>
+        <div><strong><RichText text={r.label}/></strong><small><RichText text={r.description}/></small></div>
       </a>)}
     </div>
   </dialog>;

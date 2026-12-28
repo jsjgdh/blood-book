@@ -7,7 +7,7 @@ Learn Blood by tracing small programs, fixing mistakes and building a command-li
 Open `dist/Blood-Book.html` directly in a browser after a build. The portable edition contains the lessons, code, artwork and exercises. Reading and the built-in edit checks work offline. External references and compiler downloads require a connection.
 
 - **First time programming?** Choose the full path. Start with the hikers in `Reading your first program`, predict each result, then try the repair before revealing the answer. The first three lessons require no Blood installation.
-- **Already write code?** Choose the core path. It covers 40 lessons across 14 parts. Switch back to the full path for 56 additional lessons on individual skills.
+- **Already write code?** Choose the core path. It covers 59 lessons across 16 chapters. Switch back to the full path for 56 additional lessons on individual skills.
 - **Looking something up?** Open search with `/` or `Ctrl+K`. Use the glossary for definitions and the error lab to practice reading diagnostics.
 
 Progress, quiz choices, drafts and notes use browser storage when available. Storage can differ across browsers, profiles, file locations and web addresses. Export important notes before moving the book or clearing site data.

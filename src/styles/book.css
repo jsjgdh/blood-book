@@ -1279,7 +1279,6 @@ kbd {
 }
 
 /* Textbook reading surfaces */
-[data-theme='light'] { --bg-canvas:#f9f7f2; --bg-surface:#fffdf8; --bg-code:#f3f0e9; --accent:#a52236; --accent-bright:#8a1529; --ink-primary:#242221; --ink-secondary:#47423d; --ink-muted:#625d57; }
 .bb-main { max-width: 850px; margin-inline:auto; min-width:0; }
 .bb-prose p,.bb-list { font-family: 'Source Serif 4', Georgia, serif; font-size:17px; line-height:1.78; }
 .bb-chapter-title { font-family:Georgia,serif; font-weight:600; letter-spacing:-.035em; line-height:1.13; }

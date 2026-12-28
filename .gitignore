@@ -5,3 +5,6 @@ dist/
 # The language checkout is a separate, optional reference repository.
 /blood/
 /.tmp-blood/
+
+.vercel
+.env*

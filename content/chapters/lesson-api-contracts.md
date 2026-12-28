@@ -1,12 +1,12 @@
 ---
 title: Public interfaces and contracts
-subtitle: A public API is a promise to callers: types, results, dependencies and failure behaviour.
+subtitle: A public API is a promise to callers: types, results, dependencies and failure behavior.
 readTime: 10 MIN READ
 ---
 
 ## The mental model {#mental-model}
 
-A public API is a promise to callers: types, results, dependencies, and failure behaviour. Every time you put `pub` on a function, struct, or field, you are signing a contract that other namespaces—or other teams—will depend on. Hide implementation details that callers do not need behind `priv`, and test the intended public interface instead of private implementation steps.
+A public API is a promise to callers: types, results, dependencies, and failure behavior. Every time you put `pub` on a function, struct, or field, you are signing a contract that other namespaces—or other teams—will depend on. Hide implementation details that callers do not need behind `priv`, and test the intended public interface instead of private implementation steps.
 
 In Blood, that promise is unusually concrete because the compiler tracks more than parameter and return types. A function's signature also announces whether it can fail (`fails { ... }`), which host services it requires (`needs { ... }`), and whether it mutates or consumes its arguments (`mut` and `move`).
 
@@ -20,9 +20,9 @@ Before changing any `pub` item, check all five surfaces that callers observe:
 | Failure surface | `fails { ShippingError }` | Adding a new `fails` error type that callers did not expect | Removing a `fails` error case you no longer produce |
 | Effect surface | `needs { std.sys.Clock }` | Adding a `needs` capability requirement to a pure function | Refactoring internal pure helpers with no new `needs` |
 | Ownership & mutability | `mut cart: Cart` or `move label: str` | Switching a borrowed parameter to `move` or `mut` | Switching internal storage without changing parameter modes |
-| Observable behaviour | `shipping(10) == 4` | Changing `weight > 10` to `weight >= 10` | Replacing an `if` with a table lookup that returns identical values |
+| Observable behavior | `shipping(10) == 4` | Changing `weight > 10` to `weight >= 10` | Replacing an `if` with a table lookup that returns identical values |
 
-Notice that the compiler catches breaks in the first four rows automatically, while the fifth row—observable behaviour—is guarded by your tests.
+Notice that the compiler catches breaks in the first four rows automatically, while the fifth row—observable behavior—is guarded by your tests.
 
 ## Work through the example {#worked-example}
 
@@ -120,7 +120,7 @@ Your caller expects a parcel weighing exactly `10` units to cost `4`.
         },
         {
           "id": "b",
-          "label": "Changing behaviour callers rely on without preserving the contract."
+          "label": "Changing behavior callers rely on without preserving the contract."
         },
         {
           "id": "c",
@@ -128,7 +128,7 @@ Your caller expects a parcel weighing exactly `10` units to cost `4`.
         }
       ],
       "correctId": "b",
-      "explanation": "A breaking change alters behaviour, types, errors, or effects that callers rely on. Local renames and `priv` refactorings do not affect external callers."
+      "explanation": "A breaking change alters behavior, types, errors, or effects that callers rely on. Local renames and `priv` refactorings do not affect external callers."
     },
     {
       "id": "api-contracts-effects",
@@ -182,7 +182,7 @@ Your caller expects a parcel weighing exactly `10` units to cost `4`.
   "filename": "lesson_api_contracts.blood",
   "prompt": "Repair line 3 so the example satisfies its test. Leave the other lines unchanged.",
   "starterCode": "namespace lesson_api_contracts\n\npub fn shipping(weight: u64) -> u64 { if weight >= 10 { 8 } else { 4 } }\n\ntest \"public promise\" { assert shipping(10) == 4 }\n",
-  "note": "This checks the requested edit. Run blood test locally to verify behaviour.",
+  "note": "This checks the requested edit. Run blood test locally to verify behavior.",
   "hints": [
     "A shipping calculation is public. The internal rule can evolve while its documented cases stay covered by tests. A new rule may still require a deliberate contract change.",
     "Compare the assertion with the expression that produces its input."

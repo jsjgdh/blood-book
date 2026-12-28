@@ -1665,6 +1665,22 @@ html[data-theme='light'] .bb-editor-hl-line.is-active {
   border-color: var(--accent-border);
 }
 
+.bb-code-icon-btn.bb-playground-toggle.is-active {
+  color: var(--accent-bright);
+  border-color: var(--accent-border);
+  background: var(--accent-dim);
+}
+
+.bb-code-card.is-editing {
+  border-color: var(--accent-border);
+}
+
+.bb-editor-shell.is-embedded {
+  border: none;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
 .bb-inline-output {
   margin-top: 8px;
   padding: 12px 14px;
