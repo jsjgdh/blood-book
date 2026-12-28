@@ -1,0 +1,8 @@
+# Keep the repository text in LF so diffs stay small on Windows.
+* text=auto eol=lf
+
+# The reader build and the offline edition are generated files.
+dist/** -text
+*.png binary
+*.jpg binary
+*.woff2 binary
