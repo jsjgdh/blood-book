@@ -15,7 +15,8 @@
     "test:commands": "node scripts/check-commands.mjs",
     "test:browser": "node scripts/browser.mjs",
     "bridge": "node scripts/bridge.mjs --trusted-local",
-    "check:full": "npm run check && npm run test:browser && npm run test:commands && npm run test:blood"
+    "check:full": "npm run check && npm run test:browser && npm run test:commands && npm run test:broken && npm run test:blood",
+    "test:broken": "node scripts/test-broken.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -25,11 +26,11 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.62.1",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",
-    "vitest": "^5.1.2",
-    "playwright-core": "1.62.1",
-    "esbuild": "0.25.12"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=22.18"
